@@ -4,11 +4,11 @@ A native Android Solana public-mint evidence inspector built from the official S
 
 ## Status and verified evidence
 
-The earlier V8.1 laboratory APK passed virtual-camera QR decoding, official Fake Wallet connection, independent verification of a fixed 64-byte Ed25519 message signature, and public Solana RPC / CoinGecko price retrieval on Android 15. See evidence/ANDROID_V81_RUNTIME.json. The distinct review candidate in this branch replaces the fixed public diagnostic with an address-selected local backend. Its backend passed 12 offline tests and one actual authenticated CoinGecko/Solana HTTP loopback inspection on 7 December 2026 (evidence/AUTHORIZED_HTTP_TEST.json). The app-side contract/transport suite passed 42 local tests with injected replies. This does NOT establish that the new review APK has passed Android integration. CI and end-to-end backend-connected runtime are pending.
+The earlier V8.1 laboratory APK passed virtual-camera QR decoding, official Fake Wallet connection, independent verification of a fixed 64-byte Ed25519 message signature, and public Solana RPC / CoinGecko price retrieval on Android 15. See evidence/ANDROID_V81_RUNTIME.json. The distinct review candidate in this branch replaces the fixed public diagnostic with an address-selected local backend. Its backend passed 12 offline tests and one actual authenticated CoinGecko/Solana HTTP loopback inspection on 7 December 2026 (evidence/AUTHORIZED_HTTP_TEST.json). The app-side contract/transport suite passed 42 local tests with injected replies. The exact device-compatible review APK has now passed the isolated Android 15 end-to-end regression; see the dated evidence below.
 
 ## Setup
 
-Node 24, JDK 17, Android SDK, Python 3.10+, official Fake Wallet in an isolated Android 15 emulator. The sdk_gphone64_arm64 laboratory emulator remains supported. On other Android devices, use an isolated test profile with the official Fake Wallet and explicitly enable the Devnet review controls. The app cannot independently verify which wallet the system chooser selects; never select a wallet holding real funds. Physical-device compatibility has not yet been runtime-tested. Run npm ci, npm test and npm run typecheck; build with the repository's Android workflow. The new APK must be verified before release.
+Node 24, JDK 17, Android SDK, Python 3.10+, official Fake Wallet in an isolated Android 15 emulator. The sdk_gphone64_arm64 laboratory emulator remains supported. On other Android devices, use an isolated test profile with the official Fake Wallet and explicitly enable the Devnet review controls. The app cannot independently verify which wallet the system chooser selects; never select a wallet holding real funds. Physical-device compatibility has not yet been runtime-tested. Run npm ci, npm test and npm run typecheck; build with the repository's Android workflow. The device-compatible APK has passed the emulator regression; physical-device verification remains outstanding.
 
 Use your own separately authorized CoinGecko key stored in a mode-0600 file owned by you. No key belongs in the Android app, repo, screenshot or video. Do not copy the participant's key.
 
@@ -37,10 +37,15 @@ Native Expo camera scanning, finalized read-only getAccountInfo, classic SPL min
 
 ## Build window and submission
 
-Independent project started 6 December 2026. AI-assisted implementation. Not submitted yet. Review APK, actual backend-connected Android runtime, required public demo video and submission form remain to be verified. No claim of prize eligibility or acceptance. The old laboratory runtime evidence is not evidence for the changed APK.
+Independent project started 6 December 2026. AI-assisted implementation. Not submitted yet. The review APK and authenticated backend-connected emulator runtime passed. Public video-platform publication and submission remain outstanding. No claim of prize eligibility or acceptance. The old laboratory runtime evidence is not evidence for the changed APK.
 
 References: https://docs.solanamobile.com/ ; https://docs.coingecko.com/reference/simple-token-price ; https://solana.com/docs/rpc/http/getaccountinfo
 
 ## Additional review-device gate
 
-The separate review-device candidate adds manual opt-in on Android models other than the previously tested emulator. Six offline gate tests passed. The Mobile Wallet Adapter connect/sign implementation and exact nonfinancial test message are unchanged. This source change requires a new signed APK and complete runtime regression; neither physical device compatibility nor new APK success is claimed.
+The separate review-device candidate adds manual opt-in on Android models other than the previously tested emulator. Six offline gate tests passed. The Mobile Wallet Adapter connect/sign implementation and exact nonfinancial test message are unchanged. The signed APK and complete isolated-emulator regression have passed. No physical-device test or execution of the non-emulator opt-in branch is claimed.
+
+
+## Final emulator review evidence
+
+See [verified device-compatible review report](VERIFIED_DEVICE_REVIEW.md) and [runtime evidence](evidence/ANDROID_DEVICE_REVIEW_RUNTIME.json). Consult the Releases section for the exact APK when published. The application source is pinned to the tested commit. No production identity verification is claimed.

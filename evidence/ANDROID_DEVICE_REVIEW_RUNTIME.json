@@ -1,0 +1,90 @@
+{
+  "mode": "isolated_camera_wallet_and_authenticated_backend_runtime",
+  "started_utc": "2026-12-07T17:07:27.013202+00:00",
+  "checks": {
+    "both_apks_verified": true,
+    "android_booted": "15",
+    "guest_network_state_verified": true,
+    "guest_offline_before_wallet": true,
+    "dedicated_emulator_verified": true,
+    "fresh_disposable_wallet_state": true,
+    "lab_app_launched": true,
+    "camera_permission_ui_granted": true,
+    "synthetic_qr_scan_same_apk": true,
+    "single_test_connection_approved": true,
+    "wallet_connected": true,
+    "single_message_approved": true,
+    "fixed_message_ed25519_verified": true,
+    "wallet_test_state_cleared_before_network": true,
+    "dedicated_adb_reverse_established": true,
+    "canonical_usdc_explicitly_selected": true,
+    "backend_inspection_explicitly_requested_once": true,
+    "in_app_authenticated_backend_usdc_verified": true,
+    "adb_reverse_removed": true,
+    "guest_network_disabled_after_public_test": true,
+    "disposable_test_state_cleared_after_public_test": true,
+    "disposable_test_state_cleared": true
+  },
+  "live_api_verified": true,
+  "submission_ready": false,
+  "real_wallet_used": false,
+  "transaction_requested": false,
+  "apk_sha256": "bb3ca63d208936e966058c0114fb379a6d0f46faa0fe57ea861a82334b648276",
+  "fakewallet_sha256": "550055426683c88aac246bef442bc8a37fe4986dca0b1ef475337dd7be6746e9",
+  "offline_guard_attempts": [
+    {
+      "attempt": 1,
+      "disable_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "airplane": true,
+      "wifi_disabled": true,
+      "mobile_data_disabled": true
+    },
+    {
+      "attempt": 1,
+      "disable_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "airplane": true,
+      "wifi_disabled": true,
+      "mobile_data_disabled": true
+    },
+    {
+      "attempt": 1,
+      "disable_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "airplane": true,
+      "wifi_disabled": true,
+      "mobile_data_disabled": true
+    }
+  ],
+  "camera_fixture_sha256": "ed32165870bba65fec7f666fba71f3e70d021967839147da59a7dc1872dc5ec7",
+  "camera_scope": "emulator image input; no physical camera",
+  "signature_verification": {
+    "fixed_nonfinancial_message": true,
+    "signature_valid": true,
+    "signature_bytes": 64
+  },
+  "combined_camera_wallet_runtime_verified": true,
+  "wallet_runtime_verified": true,
+  "api_scope": "fixed canonical USDC selected in UI; authenticated private backend; no real wallet data",
+  "api_public_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "in_app_backend_rpc_verified": true,
+  "finalized_rpc_slot": 478667113,
+  "in_app_price_status": "available",
+  "in_app_backend_price_verified": true,
+  "quote_timestamp": "2026-12-07T17:13:02.000Z",
+  "completed": true,
+  "emulator_stopped": true,
+  "finished_utc": "2026-12-07T17:13:31.892995+00:00",
+  "scope": "Exact device-compatible review APK, isolated Android 15 emulator. No physical device or physical camera verification.",
+  "fake_wallet_identity_verification": "Verification failed, as shown by official Fake Wallet in offline laboratory; expected visible app fields checked separately. Independent Ed25519 signature valid."
+}
