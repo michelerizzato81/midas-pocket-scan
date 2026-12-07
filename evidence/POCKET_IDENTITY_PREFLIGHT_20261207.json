@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-07T18:36:59.806786+00:00",
+  "tested_apk_sha256": "bb3ca63d208936e966058c0114fb379a6d0f46faa0fe57ea861a82334b648276",
+  "identity_uri": "https://github.com/michelerizzato81/midas-pocket-scan",
+  "package_name": "it.midas.pocketscan.lab",
+  "certificate_dn": "CN=Android Debug, OU=Android, O=Unknown, L=Unknown, ST=Unknown, C=US",
+  "certificate_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+  "debug_certificate": true,
+  "identity_association_matched": false,
+  "checks": [
+    {
+      "domain": "github.com",
+      "url": "https://github.com/.well-known/assetlinks.json",
+      "matching_package_and_fingerprint": false,
+      "http": 200,
+      "content_type": "application/json",
+      "statement_count": 3
+    },
+    {
+      "domain": "michelerizzato81.github.io",
+      "url": "https://michelerizzato81.github.io/.well-known/assetlinks.json",
+      "matching_package_and_fingerprint": false,
+      "http": 404
+    }
+  ],
+  "wallet_identity_fixed": false,
+  "limitation": "Public DAL endpoint preflight, not a native wallet verification test. Current emulator had network disabled. Do not bind a debug certificate or modify the submitted APK."
+}

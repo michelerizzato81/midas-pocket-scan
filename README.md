@@ -81,3 +81,8 @@ The updated 67-second 1920 × 1080 demonstration was produced from actual test s
 ## Independent public download verification
 
 The complete signed APK (163675121 bytes) and MP4 (4684941 bytes) were downloaded from the public GitHub release without authentication and matched the original tested file hashes. See [APK download report](evidence/DEVICE_PUBLIC_RELEASE_RECHECK.json) and [video download report](evidence/DEVICE_PUBLIC_VIDEO_RECHECK.json).
+
+
+## Reviewer quick start
+
+See [REVIEW_GUIDE.md](REVIEW_GUIDE.md) for the exact submitted APK, independent signature verifier, local backend health check, installation and review instructions. Nine preflight tests and four cryptographic helper tests passed, including a recheck of the exact prior disposable signature and APK checksum. The public identity preflight documents the missing domain/package/signer association and debug signing certificate. This is an additive reviewer aid: the submitted APK and recorded wallet identity limitation remain unchanged.

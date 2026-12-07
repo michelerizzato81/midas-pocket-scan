@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-07T18:36:36.566568+00:00",
+  "scope": "offline reviewer helpers; exact submitted APK and independent verification of its private disposable test signature record",
+  "preflight_tests_passed": 9,
+  "signature_selftests_passed": 4,
+  "actual_prior_test_signature_rechecked": true,
+  "actual_prior_test_signature_bytes": 64,
+  "apk_checksum_rechecked": true,
+  "physical_device_tested": false,
+  "apk_changed": false,
+  "wallet_identity_verification_fixed": false,
+  "files": {
+    "review_preflight.py": "5c6a468da1af385d2baeeeabdb8403b515805a90e6d3d70f3c309d2261e4fda9",
+    "test_review_preflight.py": "fafeef08736f58e6224215a7dffb4c9e2991a2a6a1736a7d14b28e903698a11d",
+    "verify-review-signature.mjs": "fe4873d1e12db61f3d4aabb760585f12c77b9855805b52b8e1d693d91261b2c2",
+    "EXACT_REVIEW_SIGNATURE_RECHECK.json": "fbb08fbf7fd03feaa2f87b2d95215c08a32b3db524806b143bfb580d37cf998c",
+    "EXACT_REVIEW_APK_RECHECK.json": "2423d7e19381f78374c396f54f1c4b2efc724d299adb0bff31c6f5013e3af609"
+  }
+}
