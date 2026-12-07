@@ -13,5 +13,6 @@
   "scope": "Actual selected review APK screenshots and aggregate runtime facts; not continuous screen recording",
   "submission_ready": false,
   "width": 1920,
-  "video_sha256": "901ed20ccee975908025c3104aaa0af2d4e33168469ede2b89f9e354a73f0be5"
+  "wallet_identity_verification_warning_disclosed": true,
+  "video_sha256": "3b2f8b0090985caa951dbc37ddcd0b6db9dcd30861ea08c4e1a9cb3b0f7146d4"
 }

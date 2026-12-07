@@ -29,7 +29,7 @@ The released APK's wallet path is restricted to the tested laboratory emulator m
 
 - [Public release retrieval report](evidence/PUBLIC_RELEASE_RECHECK.json).
 - [Verified Android runtime report](evidence/ANDROID_REVIEW_V91_RUNTIME.json).
-- [67-second demonstration render validation](evidence/REVIEW_V91_VIDEO_VALIDATION.json): 1,608 decoded frames, 1920 × 1080; actual review screenshots and aggregate runtime facts, not continuous screen recording. Public video-platform publication is pending.
+- [67-second demonstration render validation](evidence/REVIEW_V91_VIDEO_VALIDATION.json): 1,608 decoded frames, 1920 × 1080; actual review screenshots and aggregate runtime facts, not continuous screen recording. The revised local render explicitly discloses the Fake Wallet identity verification warning. Public video-platform publication is pending.
 
 References: [Solana Mobile](https://docs.solanamobile.com/) · [CoinGecko API](https://docs.coingecko.com/reference/simple-token-price) · [Solana RPC](https://solana.com/docs/rpc/http/getaccountinfo).
 
