@@ -1,7 +1,7 @@
-# Isolated Android public diagnostic candidate
+# Isolated Android public diagnostic candidate — transport correction
 
-Based on the camera-and-wallet lab commit a58e9a746abb68ff74aaf9a89fc97f0bc7b78bc0. On 7 December 2026 that APK passed a combined virtual-camera QR and disposable Fake Wallet Ed25519 test (13 checks). This branch adds a separate, opt-in, fixed public canonical USDC diagnostic; it must not be used as evidence that the new APK or its live in-app network path has already been tested.
+The camera-and-wallet lab commit a58e9a746abb68ff74aaf9a89fc97f0bc7b78bc0 passed a combined virtual-camera QR and disposable Fake Wallet Ed25519 test (13 checks). The V8 branch adds an opt-in fixed public USDC diagnostic. The follow-up correction accepts only the canonical trailing slash spelling of the fixed Solana RPC origin; other paths and origins and reported redirects are still rejected.
 
-Only the dedicated emulator model is enabled. No credentials, real-wallet operations, arbitrary signing, payment, custody, trades, or shared gateway. No scanned or connected account address is transmitted. The data are labeled imported_unverified. Public provider access is not authenticated Analyst access. The 31 new source tests use injected responses. Camera and wallet regression, CI type check, APK build, Android API transport runtime and physical device checks remain pending.
+36 gateway and transport unit tests passed locally. A separate Node.js host test of the corrected transport returned HTTP 200 from both public providers, validated the mint account at finalized slot 478617717, and accepted a fresh quote. See LAB_PUBLIC_TRANSPORT_HOST_TEST.json for aggregate evidence.
 
-Do not merge into main, publish a release or submit the contest entry on the strength of these tests alone.
+This is not Android runtime evidence of the corrected APK. CI, signed APK verification, and the complete Android regression remain to be verified. No credentials or real-wallet activity; no scanned or connected account address is transmitted. Public provider access is not authenticated Analyst access. Physical camera checks remain pending. Do not merge into main, release, or submit the contest entry on the strength of these tests alone.

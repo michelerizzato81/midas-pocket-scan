@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-07T14:18:05.936Z",
+  "scope": "Node host test of the actual TypeScript transport; not Android runtime",
+  "analyst_verified": false,
+  "request_count": 2,
+  "public_rpc_verified": true,
+  "public_quote_verified": true,
+  "transport_sha256": "9daf02bba7d154fffe09219ab5ccc764804d3f53a4075ddf9ee26380b0222f2e",
+  "finalized_slot": 478617717,
+  "quote_status": "available",
+  "requests": [
+    {
+      "endpoint": "solana_rpc",
+      "http": 200,
+      "canonical_url_matched": true
+    },
+    {
+      "endpoint": "coingecko_public_price",
+      "http": 200,
+      "canonical_url_matched": true
+    }
+  ]
+}

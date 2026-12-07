@@ -13,7 +13,11 @@ export function createPublicDiagnostic(fetcher:Fetcher, clock:()=>number):Transp
     const timer=setTimeout(()=>controller.abort(),12000);
     try {
       const response=await fetcher(url,{...options,signal:controller.signal,redirect:'error',headers:{Accept:'application/json',...(options.method==='POST'?{'Content-Type':'application/json'}:{})}});
-      if(!response.ok || response.redirected || (response.url && response.url!==url)) throw new Error('Public provider response unavailable');
+      // Fetch may serialize the fixed, bare RPC origin with its canonical trailing slash.
+      // Permit only that exact spelling; no other origin, path, query or redirect is accepted.
+      const sameUrl=!response.url || response.url===url ||
+        (url==='https://api.mainnet-beta.solana.com' && response.url===url+'/');
+      if(!response.ok || response.redirected || !sameUrl) throw new Error('Public provider response unavailable');
       const declared=response.headers.get('content-length');
       if(declared!==null && (!/^\d+$/.test(declared)||Number(declared)>1000000)) throw new Error('Invalid response size');
       const raw=await response.text();

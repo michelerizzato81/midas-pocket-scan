@@ -37,3 +37,39 @@ test('stale quote rejected',async()=>{const h=harness([response(rpc),response({[
 test('redirected RPC rejected',async()=>{const r=response(rpc);Object.defineProperty(r,'redirected',{value:true});const h=harness([r]);await assert.rejects(h.run(PUBLIC_TEST_MINT,id,true));assert.equal(h.calls.length,1);});
 test('declared oversize rejected',async()=>{const h=harness([new Response('{}',{headers:{'content-length':'1000001'}})]);await assert.rejects(h.run(PUBLIC_TEST_MINT,id,true));assert.equal(h.calls.length,1);});
 test('no explicit consent means no requests',async()=>{const h=harness([]);await assert.rejects(h.run(PUBLIC_TEST_MINT,id,false));assert.equal(h.calls.length,0);});
+
+test('canonical RPC trailing slash accepted',async()=>{
+ const r=response(rpc);
+ Object.defineProperty(r,'url',{value:'https://api.mainnet-beta.solana.com/'});
+ const h=harness([r,response(price)]);
+ assert.equal((await h.run(PUBLIC_TEST_MINT,id,true)).inspection.priceStatus,'available');
+ assert.equal(h.calls.length,2);
+});
+test('alternate RPC path rejected',async()=>{
+ const r=response(rpc);
+ Object.defineProperty(r,'url',{value:'https://api.mainnet-beta.solana.com/other'});
+ const h=harness([r]);
+ await assert.rejects(h.run(PUBLIC_TEST_MINT,id,true));
+ assert.equal(h.calls.length,1);
+});
+test('different RPC origin rejected',async()=>{
+ const r=response(rpc);
+ Object.defineProperty(r,'url',{value:'https://example.invalid/'});
+ const h=harness([r]);
+ await assert.rejects(h.run(PUBLIC_TEST_MINT,id,true));
+ assert.equal(h.calls.length,1);
+});
+test('canonical spelling does not permit redirects',async()=>{
+ const r=response(rpc);
+ Object.defineProperty(r,'url',{value:'https://api.mainnet-beta.solana.com/'});
+ Object.defineProperty(r,'redirected',{value:true});
+ const h=harness([r]);
+ await assert.rejects(h.run(PUBLIC_TEST_MINT,id,true));
+ assert.equal(h.calls.length,1);
+});
+test('changed market endpoint yields missing quote',async()=>{
+ const r=response(price);
+ Object.defineProperty(r,'url',{value:'https://api.coingecko.com/api/v3/other'});
+ const h=harness([response(rpc),r]);
+ assert.equal((await h.run(PUBLIC_TEST_MINT,id,true)).inspection.priceStatus,'missing');
+});
