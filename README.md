@@ -1,34 +1,36 @@
-# MIDAS Pocket Scan v0.1 — source candidate
-Long Tail / Seeker Mobile Apps — independent project developed from the official Solana Mobile Expo wallet template. Original LICENSE retained; original template directory preserved.
+# MIDAS Pocket Scan
 
-## Status
-Source-only Android candidate. The Expo SDK 58 React Native screens and camera-scanner configuration are implemented in source, not compiled or verified on a device. No APK, no live API requests, no wallet connection or transaction/signing functionality is enabled in the candidate.
+Native Android public-token evidence inspector for Solana, built for the Long Tail / Seeker Mobile Apps track from the official Solana Mobile Expo template. AI-assisted implementation; original licence retained. No trading, financial transactions or investment recommendations.
 
-## Implemented
-- Native camera QR scanner configuration for a bare Base58 32-byte Solana address. Camera permission is requested on user action; no image capture, microphone use or QR URL navigation is implemented.
-- Manual address format validation. A valid format does not establish a mint, ownership or key type. Never scan or enter a private key or seed phrase.
-- Pure evidence model: checks a classic SPL Token Program initialized mint, raw u64 supply, decimal count, explicit mint and freeze authority status, slot and exact-mint EUR quote. Missing or unsupported evidence is not treated as revoked authority; stale, future or invalid quotes are not shown as valid.
-- Five synthetic examples, clearly separated from the entered address. Imported response objects are unverified: the RPC result does not itself echo or prove the requested address. There is no live mode.
-- Fixed read-only request specifications for Solana finalized getAccountInfo and CoinGecko token price. Execution disabled; no credentials in app. Pool and liquidity evidence is not yet implemented.
-- Devnet-only Mobile Wallet Adapter connect test source, disabled by default and restricted to a separately enabled debug emulator build with a known test wallet. No real wallet operation, signing or transfers. Runtime validation pending.
+## Verified emulator review release — 7 December 2026
 
-Authority status is descriptive evidence, not a safety guarantee or investment recommendation. Token-2022 extensions, liquidity, ownership distribution and historical prices are outside the current model.
+**Download:** [Pocket Scan review APK](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/review-2026-12-07/Pocket-Scan-review.apk) · [SHA256SUMS](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/review-2026-12-07/SHA256SUMS.txt)
 
-## Reproduce the logic tests
-On Node 24, from this directory: npm test.
-No dependency installation or network request is required for these model tests. MODEL_TEST_RESULTS.txt records 25 passed tests. They do not establish native build, type-checking, camera operation or wallet adapter behavior.
+The exact signed review APK completed the isolated Android 15 emulator test: camera QR decoding, official Devnet Fake Wallet connection, one fixed nonfinancial Ed25519 message independently verified, and live token evidence from the authenticated private backend. The test received a valid exact-mint quote and finalized Solana slot 478658244. No real wallet, funds or transaction. The test state and ADB reverse mapping were cleared, and the emulator and temporary backend were stopped.
 
-## Native build prerequisites
-Use a dedicated build host, with JDK, Android SDK, platform tools and an emulator configured according to the Expo and Solana Mobile documentation. Install the project dependencies and type-check the source before building. Run camera permission/scan tests and an isolated fake-wallet devnet connection test before preparing an APK. Do not enable live CoinGecko retrieval until organizer scope confirmation and appropriate gateway configuration. Do not submit a source-only prototype as a verified Android app.
+The public release asset was downloaded independently without authentication and matched the exact tested APK: 163674161 bytes, SHA-256 `5be79616d80bdc2e0d049562a94235e91dca014c74c290a09b6063b8fd24ed62`.
 
-References:
-- https://docs.expo.dev/versions/v58.0.0/sdk/camera/
-- https://docs.solanamobile.com/
-- https://solana.com/docs/rpc/http/getaccountinfo
-- https://docs.coingecko.com/reference/simple-token-price
+## Source and reproducibility
 
-No new paid services, API keys or financial transactions.
+The main branch retains the original source candidate. **For the actual tested application, backend, and reproduction instructions use the pinned release source:** [review-2026-12-07](https://github.com/michelerizzato81/midas-pocket-scan/tree/review-2026-12-07). The [verified publication evidence](https://github.com/michelerizzato81/midas-pocket-scan/tree/publish/verified-review-20261207/evidence) records the Android and video checks.
 
-## Staging CI build
+- [Successful review CI run](https://github.com/michelerizzato81/midas-pocket-scan/actions/runs/47859925758).
+- [Additional device-compatible source candidate](https://github.com/michelerizzato81/midas-pocket-scan/tree/review/device-compatible-20261207), with explicit isolated Devnet test-wallet opt-in for other Android models. Its separate build and runtime regression are not yet verified.
 
-The repository candidate includes a resolved npm lockfile and a manual GitHub Actions workflow for a bundled, signature-checked Android staging APK. The workflow is not yet published or run. It does not activate the test wallet or live APIs and does not qualify as a contest-ready build. Native type checking, build, installation, camera and wallet connect/sign testing still need evidence.
+Do not mistake the original main-branch application code for the tested release source. Use the pinned release README to run the bounded local backend with your own independently authorized CoinGecko key and connect the isolated Android emulator through ADB reverse. The provider key stays on the server and is not included in the APK. The application sends a selected public mint only when the user explicitly requests inspection.
+
+## Scope and limitations
+
+Native camera QR scanning, bare public address validation, classic SPL mint evidence, finalized read-only getAccountInfo, exact-mint EUR quotes with freshness validation, and separate fixed-message Mobile Wallet Adapter test. Authority status is descriptive evidence, not a token-safety guarantee. The backend is private and loopback-only by default; do not expose it directly to the Internet. Imported data are not independently authenticated by the client. Data by CoinGecko API.
+
+The released APK's wallet path is restricted to the tested laboratory emulator model. The device-compatible variant remains separate. No physical-camera or physical Seeker validation is claimed. No real wallet use, arbitrary signing, transfers or payments are required. No subscription-tier or contest-eligibility claim.
+
+## Evidence and demonstration
+
+- [Public release retrieval report](evidence/PUBLIC_RELEASE_RECHECK.json).
+- [Verified Android runtime report](evidence/ANDROID_REVIEW_V91_RUNTIME.json).
+- [67-second demonstration render validation](evidence/REVIEW_V91_VIDEO_VALIDATION.json): 1,608 decoded frames, 1920 × 1080; actual review screenshots and aggregate runtime facts, not continuous screen recording. Public video-platform publication is pending.
+
+References: [Solana Mobile](https://docs.solanamobile.com/) · [CoinGecko API](https://docs.coingecko.com/reference/simple-token-price) · [Solana RPC](https://solana.com/docs/rpc/http/getaccountinfo).
+
+Not submitted yet. This is a verified emulator-review prerelease, not a claim that the separate device-compatible build or all contest requirements have been completed.

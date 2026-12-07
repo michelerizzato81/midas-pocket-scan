@@ -1,0 +1,17 @@
+{
+  "apk_short": "5be79616d80b",
+  "audio": false,
+  "duration_seconds": 67,
+  "finalized_rpc_slot": 478658244,
+  "frames": 1608,
+  "full_decode_passed": true,
+  "height": 1080,
+  "live_api_in_app_verified": true,
+  "market_price_values_redistributed": false,
+  "physical_device_verified": false,
+  "raw_signature_screenshot_included": false,
+  "scope": "Actual selected review APK screenshots and aggregate runtime facts; not continuous screen recording",
+  "submission_ready": false,
+  "width": 1920,
+  "video_sha256": "901ed20ccee975908025c3104aaa0af2d4e33168469ede2b89f9e354a73f0be5"
+}
