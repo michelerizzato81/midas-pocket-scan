@@ -1,12 +1,12 @@
 import { useState } from 'react';
+import { canOpenReviewWallet } from '../features/pocket-scan/review_wallet_access';
 import { Platform,Text,View,Pressable,StyleSheet,ScrollView } from 'react-native';
 import { QueryClient,QueryClientProvider } from '@tanstack/react-query';
 import { getBase64Decoder } from '@solana/kit';
 import { MobileWalletProvider,createSolanaDevnet,useMobileWallet } from '@wallet-ui/react-native-kit';
 
-// Laboratory variant only: do not merge this route into the release branch.
+// Review-only Devnet test. Keep transaction and arbitrary-message operations absent.
 const MODEL=(Platform.constants as {Model?:string}).Model;
-const LAB_EMULATOR=Platform.OS==='android'&&MODEL==='sdk_gphone64_arm64';
 const MESSAGE='MIDAS Pocket Scan laboratory test only. No transaction, payment, account login or authorization.';
 const cluster=createSolanaDevnet({label:'Devnet',url:'https://api.devnet.solana.com'});
 const identity={name:'MIDAS Pocket Scan Lab - Fake Wallet only',uri:'https://github.com/michelerizzato81/midas-pocket-scan'};
@@ -50,8 +50,10 @@ function LabControls(){
  </View>;
 }
 export default function WalletTest(){
- return <ScrollView contentContainerStyle={s.body}><Text style={s.title}>Isolated wallet laboratory</Text><Text style={s.text}>Use only an isolated emulator with the official Fake Wallet. No real wallet, funds, transactions or arbitrary signing. This build is not a contest release.</Text>
- {LAB_EMULATOR?<QueryClientProvider client={queryClient}><MobileWalletProvider cluster={cluster} identity={identity}><LabControls/></MobileWalletProvider></QueryClientProvider>:<Text style={s.note}>Wallet test disabled: not the dedicated Android emulator.</Text>}
+ const [acknowledged,setAcknowledged]=useState(false);
+ const enabled=canOpenReviewWallet(Platform.OS,MODEL,acknowledged);
+ return <ScrollView contentContainerStyle={s.body}><Text style={s.title}>Isolated wallet laboratory</Text><Text style={s.text}>Use only the official Fake Wallet on an isolated Android test device or emulator. Do not select any wallet holding real funds. The app cannot independently verify which wallet the system chooser opens. Devnet only; fixed nonfinancial test message; no transactions or arbitrary signing.</Text>
+ {enabled?<QueryClientProvider client={queryClient}><MobileWalletProvider cluster={cluster} identity={identity}><LabControls/></MobileWalletProvider></QueryClientProvider>:Platform.OS===\'android\'?<View style={s.card}><Text style={s.note}>Before enabling this review flow, install the official Fake Wallet in an isolated test profile and ensure no personal wallet is selected. This action only enables the test controls; connecting and signing each require a separate user action.</Text><Pressable style={s.button} onPress={()=>setAcknowledged(true)}><Text style={s.text}>I am using an isolated Devnet test wallet</Text></Pressable></View>:<Text style={s.note}>Wallet test unavailable on this platform.</Text>}
  </ScrollView>;
 }
 const s=StyleSheet.create({body:{padding:20,gap:16,paddingBottom:40},title:{color:'#f0f7ff',fontSize:24,fontWeight:'700'},text:{color:'#e2edf8',fontSize:16,lineHeight:24},note:{color:'#79dbbf',fontSize:15},card:{gap:12},button:{padding:14,backgroundColor:'#28485e',borderRadius:8}});

@@ -8,7 +8,7 @@ The earlier V8.1 laboratory APK passed virtual-camera QR decoding, official Fake
 
 ## Setup
 
-Node 24, JDK 17, Android SDK, Python 3.10+, official Fake Wallet in an isolated Android 15 emulator. Use the supported sdk_gphone64_arm64 laboratory emulator model for the wallet test. Run npm ci, npm test and npm run typecheck; build with the repository's Android workflow. The new APK must be verified before release.
+Node 24, JDK 17, Android SDK, Python 3.10+, official Fake Wallet in an isolated Android 15 emulator. The sdk_gphone64_arm64 laboratory emulator remains supported. On other Android devices, use an isolated test profile with the official Fake Wallet and explicitly enable the Devnet review controls. The app cannot independently verify which wallet the system chooser selects; never select a wallet holding real funds. Physical-device compatibility has not yet been runtime-tested. Run npm ci, npm test and npm run typecheck; build with the repository's Android workflow. The new APK must be verified before release.
 
 Use your own separately authorized CoinGecko key stored in a mode-0600 file owned by you. No key belongs in the Android app, repo, screenshot or video. Do not copy the participant's key.
 
@@ -18,12 +18,12 @@ cd backend
 python3 -m unittest -v test_pocket_backend.py
 python3 pocket_backend.py --authorized-key-file /path/to/your/private-key-file --state-dir /path/to/private-state --confirm-authorized
 ```
-From a separate terminal, connect only your dedicated test emulator:
+From a separate terminal, connect only your isolated test emulator or USB-connected test device:
 ```sh
 adb devices
 adb -s YOUR_TEST_EMULATOR reverse tcp:8769 tcp:8769
 ```
-Install the signed review APK in that emulator and choose the canonical USDC example or scan a public mint QR. Press Inspect selected public mint. The app contacts only its loopback backend. The backend retrieves finalized Solana account data and an exact-mint EUR quote. A missing/stale quote remains unavailable. Clear the emulator's test state and remove adb reverse after testing.
+Install the signed review APK on that test device and choose the canonical USDC example or scan a public mint QR. Press Inspect selected public mint. The app contacts only its loopback backend. The backend retrieves finalized Solana account data and an exact-mint EUR quote. A missing/stale quote remains unavailable. Clear the emulator's test state and remove adb reverse after testing.
 
 For the wallet flow, use the separate Mobile Wallet Adapter test staging route with the official Fake Wallet on Devnet, and sign only the fixed nonfinancial message. The previous lab APK was independently verified against its connected public test address. No real wallet, payment, arbitrary signing or funds are required. No physical-camera or Seeker-device validation is claimed. The backend is loopback-only by default and is not a public data resale service. Do not expose it directly to the Internet.
 
@@ -40,3 +40,7 @@ Native Expo camera scanning, finalized read-only getAccountInfo, classic SPL min
 Independent project started 6 December 2026. AI-assisted implementation. Not submitted yet. Review APK, actual backend-connected Android runtime, required public demo video and submission form remain to be verified. No claim of prize eligibility or acceptance. The old laboratory runtime evidence is not evidence for the changed APK.
 
 References: https://docs.solanamobile.com/ ; https://docs.coingecko.com/reference/simple-token-price ; https://solana.com/docs/rpc/http/getaccountinfo
+
+## Additional review-device gate
+
+The separate review-device candidate adds manual opt-in on Android models other than the previously tested emulator. Six offline gate tests passed. The Mobile Wallet Adapter connect/sign implementation and exact nonfinancial test message are unchanged. This source change requires a new signed APK and complete runtime regression; neither physical device compatibility nor new APK success is claimed.
