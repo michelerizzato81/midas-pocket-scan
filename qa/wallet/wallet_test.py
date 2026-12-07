@@ -72,17 +72,31 @@ def fake_approve(stage):
   if any(match(ns,t,FAKE) is not None for t in ("Sign transaction(s)","Sending transaction(s)","Send transaction to cluster")):
    raise AssertionError("Transaction prompt forbidden")
   if stage=="connect" and match(ns,"Authorize dapp",FAKE) is not None:
-   if not match(ns,"MIDAS Pocket Scan QA",FAKE,False) or not any("devnet" in val(n).casefold() for n in ns if n.attrib.get("package")==FAKE):
-    raise AssertionError("Unexpected dapp identity or cluster")
+   # Fake Wallet may render its heading before the authorization details.
+   # Read the named fields and never authorize a missing or unexpected identity.
+   def field(name):
+    return next((val(n).strip() for n in ns if n.attrib.get("package")==FAKE and n.attrib.get("resource-id","").endswith(":id/"+name)), "")
+   observed={k:field(k) for k in ("text_name","text_uri","text_cluster","text_verification_state","text_verification_scope")}
+   (OUT/"fake-wallet-authorization-fields.json").write_text(json.dumps(observed,indent=2)+"\n")
+   if observed["text_name"]!="MIDAS Pocket Scan QA" or observed["text_uri"]!="midas-pocket-scan-qa://wallet-test" or observed["text_cluster"].casefold() not in ("devnet","solana:devnet"):
+    # This capture is restricted to the authorization prompt, never a seed/key screen.
+    capture("fake-wallet-authorization-not-matched")
+    time.sleep(.8)
+    continue
+   if not observed["text_verification_state"] or "progress" in observed["text_verification_state"].casefold():
+    time.sleep(.5);continue
    btn=next((n for n in ns if n.attrib.get("package")==FAKE and n.attrib.get("resource-id","").endswith(":id/btn_authorize") and val(n).casefold()=="authorize" and rect(n)),None)
    if btn is not None:
+    # This is the explicitly authorized offline Fake Wallet test. A known QA URI
+    # does not prove a production Digital Asset Links identity; record the wallet's
+    # actual verification status rather than claiming that verification succeeded.
     capture("fake-wallet-authorize");tap(btn);return
   if stage=="sign" and match(ns,"Sign message(s)",FAKE) is not None:
    btn=next((n for n in ns if n.attrib.get("package")==FAKE and n.attrib.get("resource-id","").endswith(":id/btn_authorize") and val(n).casefold()=="authorize" and rect(n)),None)
    if btn is not None:
     capture("fake-wallet-sign-message");tap(btn);return
   time.sleep(.5)
- raise AssertionError("Expected Fake Wallet "+stage+" prompt not observed")
+ raise AssertionError("Expected Fake Wallet "+stage+" prompt with exact verified test fields not observed; inspect authorization-fields evidence")
 def assert_no_anr(ns):
  for n in ns:
   title=n.attrib.get("text","")
