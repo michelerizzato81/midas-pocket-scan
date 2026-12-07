@@ -1,0 +1,41 @@
+
+> midas-pocket-scan@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+(node:65491) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/farmaciarizzato/Documents/MIDAS-Seeker/midas-pocket-scan-v01/tests/model.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/farmaciarizzato/Documents/MIDAS-Seeker/midas-pocket-scan-v01/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid 32-byte addresses (2.829ms)
+✔ trim whitespace (0.287583ms)
+✔ reject invalid alphabet (0.187209ms)
+✔ reject URL and URI payloads (0.168916ms)
+✔ reject nonstrings and wrong byte lengths (0.168708ms)
+✔ request plan read-only and disabled (0.221959ms)
+✔ reject invalid request address (0.194625ms)
+✔ active authorities (0.375417ms)
+✔ revoked authorities (0.185292ms)
+✔ stale and missing prices (0.245375ms)
+✔ unsupported program has no price (0.123375ms)
+✔ RPC error and missing account unavailable (0.156291ms)
+✔ invalid slot unavailable (0.1095ms)
+✔ non-mint account rejected (0.132125ms)
+✔ uninitialized mint (0.080917ms)
+✔ invalid decimals (0.113375ms)
+✔ supply outside u64 (0.104333ms)
+✔ u64 upper bound accepted as string (0.091ms)
+✔ missing authority is not revoked (0.072625ms)
+✔ exact mint quote only (0.054125ms)
+✔ valid fresh quote (0.050125ms)
+✔ invalid and future prices rejected (0.212666ms)
+✔ freshness boundaries (0.171416ms)
+✔ imported response cannot be labeled live (0.187833ms)
+✔ invalid evaluation time rejected (0.136292ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 291.34475

@@ -1,0 +1,22 @@
+{
+  "project": "MIDAS Pocket Scan",
+  "version": "0.1.0",
+  "state": "source_candidate",
+  "model_tests_passed": 25,
+  "model_tests_failed": 0,
+  "synthetic_cases": 5,
+  "native_typecheck_completed": false,
+  "android_build_completed": false,
+  "apk_created": false,
+  "camera_runtime_verified": false,
+  "wallet_runtime_verified": false,
+  "wallet_test_enabled": false,
+  "live_coingecko_enabled": false,
+  "live_api_verified": false,
+  "pool_liquidity_implemented": false,
+  "submitted": false,
+  "cost_eur": 0,
+  "dependency_lock_resolved": true,
+  "workflow_prepared": true,
+  "workflow_published": false
+}
