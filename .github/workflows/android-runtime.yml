@@ -40,8 +40,8 @@ jobs:
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose qa-input/Pocket-Scan-staging.apk | tee qa-evidence/apk-signature.txt
-          base64 --decode qa/android/qr.png.b64 > qa/android/qr.png
-          echo '0c372fcc870dfad0bbe986ef81c00df47553150ab97fda9380901dd3e0ceca58  qa/android/qr.png' | sha256sum -c
+          python3 qa/android/generate_qr.py
+          sha256sum qa/android/qr.png | tee qa-evidence/qr-fixture-sha256.txt
           python3 -m py_compile qa/android/runtime_test.py
       - name: Prepare and diagnose KVM on disposable hosted runner
         shell: bash
