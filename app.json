@@ -11,8 +11,30 @@
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.RECORD_AUDIO"
       ],
-      "package": "it.midas.pocketscan.lab",
-      "predictiveBackGestureEnabled": false
+      "package": "it.midas.pocketscan.identityreview",
+      "predictiveBackGestureEnabled": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "michelerizzato81.github.io",
+              "path": "/pocket-scan-review/"
+            },
+            {
+              "scheme": "https",
+              "host": "michelerizzato81.github.io",
+              "path": "/pocket-scan-review"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
     "experiments": {
       "reactCompiler": true,
@@ -22,7 +44,7 @@
     "ios": {
       "icon": "./assets/expo.icon"
     },
-    "name": "MIDAS Pocket Scan Lab",
+    "name": "MIDAS Pocket Scan Identity Review",
     "orientation": "portrait",
     "plugins": [
       [
@@ -55,13 +77,13 @@
       ],
       "./plugins/with-loopback-backend.js"
     ],
-    "scheme": "midas-pocket-scan-lab",
-    "slug": "midas-pocket-scan-lab",
+    "scheme": "midas-pocket-scan-identityreview",
+    "slug": "midas-pocket-scan-identityreview",
     "userInterfaceStyle": "automatic",
     "web": {
       "favicon": "./assets/images/favicon.png",
       "output": "static"
     },
-    "version": "0.1.0"
+    "version": "0.1.1"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-07T18:56:52.094871+00:00",
+  "scope": "dedicated identity-review APK signer, not a wallet key or production signing key",
+  "package_name": "it.midas.pocketscan.identityreview",
+  "identity_uri": "https://michelerizzato81.github.io/pocket-scan-review/",
+  "certificate_sha256": "0D:B7:9F:41:46:66:77:90:2B:5F:36:6F:18:72:1D:6E:97:29:DC:62:B4:BE:96:FF:3F:61:08:A3:37:B8:AC:CB",
+  "key_algorithm": "RSA-3072",
+  "private_storage_permissions_verified": true,
+  "key_exported_or_uploaded": false,
+  "public_certificate_only": true,
+  "backup_verified": false,
+  "apk_signed": false,
+  "wallet_identity_verified": false
+}

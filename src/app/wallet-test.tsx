@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { REVIEW_IDENTITY } from '../features/pocket-scan/review_identity';
 import { canOpenReviewWallet } from '../features/pocket-scan/review_wallet_access';
 import { Platform,Text,View,Pressable,StyleSheet,ScrollView } from 'react-native';
 import { QueryClient,QueryClientProvider } from '@tanstack/react-query';
@@ -9,7 +10,7 @@ import { MobileWalletProvider,createSolanaDevnet,useMobileWallet } from '@wallet
 const MODEL=(Platform.constants as {Model?:string}).Model;
 const MESSAGE='MIDAS Pocket Scan laboratory test only. No transaction, payment, account login or authorization.';
 const cluster=createSolanaDevnet({label:'Devnet',url:'https://api.devnet.solana.com'});
-const identity={name:'MIDAS Pocket Scan Lab - Fake Wallet only',uri:'https://github.com/michelerizzato81/midas-pocket-scan'};
+const identity=REVIEW_IDENTITY;
 const queryClient=new QueryClient({defaultOptions:{queries:{retry:false}}});
 
 function LabControls(){
