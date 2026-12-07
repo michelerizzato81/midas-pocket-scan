@@ -40,3 +40,8 @@ Native Expo camera scanning, finalized read-only getAccountInfo, classic SPL min
 Independent project started 6 December 2026. AI-assisted implementation. Not submitted yet. Review APK, actual backend-connected Android runtime, required public demo video and submission form remain to be verified. No claim of prize eligibility or acceptance. The old laboratory runtime evidence is not evidence for the changed APK.
 
 References: https://docs.solanamobile.com/ ; https://docs.coingecko.com/reference/simple-token-price ; https://solana.com/docs/rpc/http/getaccountinfo
+
+
+## Verified emulator review publication
+
+See [verified emulator review evidence](VERIFIED_EMULATOR_REVIEW.md). The APK is being packaged as a distinct GitHub prerelease; consult the repository Releases section for actual availability. This is not a physical-device release. The evidence applies only to the exact APK SHA-256 in the report.

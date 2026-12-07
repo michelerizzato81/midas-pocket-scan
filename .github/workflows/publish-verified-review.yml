@@ -1,0 +1,57 @@
+name: Publish verified Pocket Scan review APK
+
+on:
+  push:
+    branches: ['publish/verified-review-20261207']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: pocket-scan-verified-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      EXPECTED_SHA: '5be79616d80bdc2e0d049562a94235e91dca014c74c290a09b6063b8fd24ed62'
+      VERIFIED_COMMIT: 'd9bc3dc6829dfd5eb89526d232d4c1c338529b69'
+      RELEASE_TAG: 'review-2026-12-07'
+    steps:
+      - name: Confirm exact successful source run
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GH_REPO" = "michelerizzato81/midas-pocket-scan"
+          gh api "repos/$GH_REPO/actions/runs/47859925758" --jq '.conclusion+" "+.head_sha' | grep -Fx "success $VERIFIED_COMMIT"
+          gh api "repos/$GH_REPO/actions/artifacts/16080724358" --jq '.workflow_run.id' | grep -Fx '47859925758'
+      - name: Download exact artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: pocket-scan-review-apk
+          run-id: 47859925758
+          github-token: ${{ github.token }}
+          path: release-assets
+      - name: Verify the reviewed APK hash
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd release-assets
+          test -f Pocket-Scan-review.apk
+          printf '%s  %s\n' "$EXPECTED_SHA" Pocket-Scan-review.apk | sha256sum --check
+          printf '%s  %s\n' "$EXPECTED_SHA" Pocket-Scan-review.apk > SHA256SUMS.txt
+      - name: Publish one immutable reviewed build
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing overwrite"
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" release-assets/Pocket-Scan-review.apk release-assets/SHA256SUMS.txt --target "$VERIFIED_COMMIT" --title "MIDAS Pocket Scan — hackathon review APK" --notes "Verified laboratory/review build. Android emulator QR and disposable Fake Wallet fixed-message test. Authenticated local backend integration checked. Use your own authorized API key on the server and follow the README. No real wallet, payment, physical Seeker validation, or eligibility claim." --prerelease
