@@ -13,9 +13,9 @@ export default function Screen(){
  const validate=(value:string)=>{setReport(null);const mint=parseAddress(value);setMessage(mint?'Valid address format. Live mint and market checks are disabled pending API authorization.':'Invalid public address format. URLs and payment requests are not accepted. Never enter private keys or seed phrases.');};
  const openCamera=async()=>{try{const p=permission?.granted?permission:await requestPermission();if(p.granted){lock.current=false;setScan(true);}else setMessage('Camera permission denied. Manual address input is available.');}catch{setMessage('Camera unavailable. Use manual input.');}};
  return <ScrollView contentContainerStyle={s.body}>
-  <Text style={s.kicker}>MIDAS / SEEKER / SOURCE CANDIDATE</Text>
+  <Text style={s.kicker}>MIDAS / ANDROID LAB / NOT FOR RELEASE</Text>
   <Text style={s.title}>Inspect before you act.</Text>
-  <Text style={s.text}>Read-only token evidence. Never enter private keys or seed phrases. Address format cannot establish key type or ownership. No orders, signing, wallet access or live API calls in this source candidate.</Text>
+  <Text style={s.text}>Read-only token evidence. Never enter private keys or seed phrases. Address format cannot establish key type or ownership. No orders or live API calls. The separate laboratory route permits only a fixed nonfinancial Fake Wallet message.</Text>
   <View style={s.card}>
    <Text style={s.heading}>Public Solana address</Text>
    <TextInput style={s.input} value={input} onChangeText={v=>{setInput(v);setReport(null);setMessage('Validate the address format before inspection.');}} autoCapitalize="none" autoCorrect={false} maxLength={128} placeholder="Bare Base58 address" placeholderTextColor="#9bafc3" accessibilityLabel="Public Solana address"/>

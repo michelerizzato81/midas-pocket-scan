@@ -1,14 +1,16 @@
-name: Pocket Scan Android candidate
+name: Pocket Scan isolated wallet laboratory
 
 # Manual staging build: do not automatically publish or deploy.
 on:
+  push:
+    branches: ['lab/wallet-test-20261207']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pocket-scan-android-staging
+  group: pocket-scan-wallet-lab
   cancel-in-progress: false
 
 jobs:
@@ -47,15 +49,15 @@ jobs:
           APK=android/app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
           mkdir -p build-artifacts
-          cp "$APK" build-artifacts/Pocket-Scan-staging.apk
+          cp "$APK" build-artifacts/Pocket-Scan-wallet-lab.apk
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
           test -n "$APKSIGNER"
-          "$APKSIGNER" verify --verbose build-artifacts/Pocket-Scan-staging.apk
+          "$APKSIGNER" verify --verbose build-artifacts/Pocket-Scan-wallet-lab.apk
           cd build-artifacts
-          sha256sum Pocket-Scan-staging.apk > SHA256SUMS.txt
+          sha256sum Pocket-Scan-wallet-lab.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: pocket-scan-staging-apk
+          name: pocket-scan-wallet-lab-apk
           path: build-artifacts/
           retention-days: 3
           if-no-files-found: error

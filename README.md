@@ -32,3 +32,7 @@ No new paid services, API keys or financial transactions.
 ## Staging CI build
 
 The repository candidate includes a resolved npm lockfile and a manual GitHub Actions workflow for a bundled, signature-checked Android staging APK. The workflow is not yet published or run. It does not activate the test wallet or live APIs and does not qualify as a contest-ready build. Native type checking, build, installation, camera and wallet connect/sign testing still need evidence.
+
+## Isolated wallet laboratory branch
+
+Not a contest release. Separate Android package it.midas.pocketscan.lab. Only the dedicated emulator model can open the laboratory connection route. Use official Fake Wallet only. The route requests only the fixed nonfinancial message after a deliberate button press, and exposes the public signed payload for independent Ed25519 verification. No wallet runtime success or live API success is claimed. The original main branch remains unchanged.
