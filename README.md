@@ -67,4 +67,9 @@ The images are from the exact tested device-review APK. No private credentials, 
 
 ## Demonstration evidence
 
-The updated 67-second 1920 × 1080 demonstration was produced from actual test screenshots and aggregate runtime facts, not a continuous screen recording. All 1,608 frames decoded. The Fake Wallet identity warning is explicitly disclosed. [Video validation](evidence/DEVICE_REVIEW_VIDEO_VALIDATION.json). Public X/YouTube/Loom link is pending. No claim of submission or prize eligibility.
+The updated 67-second 1920 × 1080 demonstration was produced from actual test screenshots and aggregate runtime facts, not a continuous screen recording. All 1,608 frames decoded. The Fake Wallet identity warning is explicitly disclosed. [Video validation](evidence/DEVICE_REVIEW_VIDEO_VALIDATION.json). [Download the verified 67-second MP4](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/device-review-2026-12-07/MIDAS_Pocket_Scan_Verified_Review.mp4) from the same public review prerelease. The contest's separate X/YouTube/Loom video link is still pending. No claim of submission or prize eligibility.
+
+
+## Independent public download verification
+
+The complete signed APK (163675121 bytes) and MP4 (4684941 bytes) were downloaded from the public GitHub release without authentication and matched the original tested file hashes. See [APK download report](evidence/DEVICE_PUBLIC_RELEASE_RECHECK.json) and [video download report](evidence/DEVICE_PUBLIC_VIDEO_RECHECK.json).

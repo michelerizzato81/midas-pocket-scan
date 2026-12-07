@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-07T17:18:46.995623+00:00",
+  "scope": "independent unauthenticated public retrieval; streamed hash check",
+  "release_tag": "device-review-2026-12-07",
+  "passed": true,
+  "checksum_http": 200,
+  "apk_http": 200,
+  "bytes": 163675121,
+  "sha256": "bb3ca63d208936e966058c0114fb379a6d0f46faa0fe57ea861a82334b648276"
+}

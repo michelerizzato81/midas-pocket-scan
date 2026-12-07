@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-07T17:24:23.986116+00:00",
+  "scope": "independent unauthenticated public retrieval of exact video",
+  "passed": true,
+  "release_tag": "device-review-2026-12-07",
+  "checksum_http": 200,
+  "video_http": 200,
+  "bytes": 4684941,
+  "sha256": "c5fb19a1678216321249c267332f5be4ad925ccfee9eb0bef24085a49db750cb"
+}
