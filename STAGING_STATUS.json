@@ -1,7 +1,7 @@
 {
   "project": "MIDAS Pocket Scan",
   "version": "0.1.0",
-  "state": "source_candidate",
+  "state": "isolated_wallet_lab_source_candidate",
   "model_tests_passed": 25,
   "model_tests_failed": 0,
   "synthetic_cases": 5,
@@ -10,7 +10,7 @@
   "apk_created": false,
   "camera_runtime_verified": false,
   "wallet_runtime_verified": false,
-  "wallet_test_enabled": false,
+  "wallet_test_enabled": true,
   "live_coingecko_enabled": false,
   "live_api_verified": false,
   "pool_liquidity_implemented": false,
@@ -18,5 +18,6 @@
   "cost_eur": 0,
   "dependency_lock_resolved": true,
   "workflow_prepared": true,
-  "workflow_published": false
+  "workflow_published": false,
+  "submission_ready": false
 }

@@ -1,8 +1,8 @@
 {
-  "apk_short": "5be79616d80b",
+  "apk_short": "bb3ca63d2089",
   "audio": false,
   "duration_seconds": 67,
-  "finalized_rpc_slot": 478658244,
+  "finalized_rpc_slot": 478667113,
   "frames": 1608,
   "full_decode_passed": true,
   "height": 1080,
@@ -14,5 +14,5 @@
   "submission_ready": false,
   "width": 1920,
   "wallet_identity_verification_warning_disclosed": true,
-  "video_sha256": "3b2f8b0090985caa951dbc37ddcd0b6db9dcd30861ea08c4e1a9cb3b0f7146d4"
+  "video_sha256": "c5fb19a1678216321249c267332f5be4ad925ccfee9eb0bef24085a49db750cb"
 }

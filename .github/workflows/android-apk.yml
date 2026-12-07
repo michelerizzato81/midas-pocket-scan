@@ -1,14 +1,16 @@
-name: Pocket Scan Android candidate
+name: Pocket Scan hackathon review build
 
 # Manual staging build: do not automatically publish or deploy.
 on:
+  push:
+    branches: ['review/device-compatible-20261207']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pocket-scan-android-staging
+  group: pocket-scan-device-review
   cancel-in-progress: false
 
 jobs:
@@ -30,6 +32,9 @@ jobs:
           java-version: '17'
       - name: Install pinned dependencies
         run: npm ci --no-audit --no-fund
+      - name: Backend tests
+        working-directory: backend
+        run: python3 -m unittest -v test_pocket_backend.py
       - name: Model tests
         run: npm test
       - name: Type check
@@ -47,15 +52,15 @@ jobs:
           APK=android/app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
           mkdir -p build-artifacts
-          cp "$APK" build-artifacts/Pocket-Scan-staging.apk
+          cp "$APK" build-artifacts/Pocket-Scan-device-review.apk
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
           test -n "$APKSIGNER"
-          "$APKSIGNER" verify --verbose build-artifacts/Pocket-Scan-staging.apk
+          "$APKSIGNER" verify --verbose build-artifacts/Pocket-Scan-device-review.apk
           cd build-artifacts
-          sha256sum Pocket-Scan-staging.apk > SHA256SUMS.txt
+          sha256sum Pocket-Scan-device-review.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: pocket-scan-staging-apk
+          name: pocket-scan-device-review-apk
           path: build-artifacts/
-          retention-days: 3
+          retention-days: 30
           if-no-files-found: error

@@ -11,7 +11,7 @@
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.RECORD_AUDIO"
       ],
-      "package": "it.midas.pocketscan",
+      "package": "it.midas.pocketscan.lab",
       "predictiveBackGestureEnabled": false
     },
     "experiments": {
@@ -22,7 +22,7 @@
     "ios": {
       "icon": "./assets/expo.icon"
     },
-    "name": "MIDAS Pocket Scan",
+    "name": "MIDAS Pocket Scan Lab",
     "orientation": "portrait",
     "plugins": [
       [
@@ -52,10 +52,11 @@
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
-      ]
+      ],
+      "./plugins/with-loopback-backend.js"
     ],
-    "scheme": "midas-pocket-scan",
-    "slug": "midas-pocket-scan",
+    "scheme": "midas-pocket-scan-lab",
+    "slug": "midas-pocket-scan-lab",
     "userInterfaceStyle": "automatic",
     "web": {
       "favicon": "./assets/images/favicon.png",

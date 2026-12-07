@@ -1,0 +1,17 @@
+{
+  "mode": "real_loopback_http_backend_integration",
+  "utc": "2026-12-07T15:52:59.023962+00:00",
+  "android_runtime_verified": false,
+  "analyst_plan_independently_verified": false,
+  "passed": true,
+  "key_exposed": false,
+  "http_status": 200,
+  "public_mint_correlated": true,
+  "rpc_slot": 478644481,
+  "decimals": 6,
+  "price_validated": true,
+  "quote_timestamp": 1796658777,
+  "mode_returned": "imported_unverified",
+  "listener_stopped": true,
+  "new_provider_calls": 1
+}
