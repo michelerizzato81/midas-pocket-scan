@@ -1,0 +1,71 @@
+name: Pocket Scan Android runtime QA
+on:
+  push:
+    branches:
+      - qa/android-runtime
+    paths:
+      - '.github/workflows/android-runtime.yml'
+      - 'qa/android/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pocket-scan-runtime-qa
+  cancel-in-progress: false
+
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download exact previously built APK
+        uses: actions/download-artifact@v4
+        with:
+          name: pocket-scan-staging-apk
+          run-id: 47753861648
+          github-token: ${{ github.token }}
+          path: qa-input
+      - name: Verify unchanged APK and generate synthetic camera input
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-evidence
+          echo 'd0dc00f5624e361af84e749af8e07ea075e6f8e346542d953a590c1839df9f74  qa-input/Pocket-Scan-staging.apk' | sha256sum -c
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose qa-input/Pocket-Scan-staging.apk | tee qa-evidence/apk-signature.txt
+          base64 --decode qa/android/qr.png.b64 > qa/android/qr.png
+          python3 -m py_compile qa/android/runtime_test.py
+      - name: Enable KVM on disposable hosted runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -r /dev/kvm && test -w /dev/kvm
+      - name: Install and exercise APK on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          cores: 2
+          ram-size: 3072M
+          disable-animations: true
+          emulator-boot-timeout: 360
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back imagefile:${{ github.workspace }}/qa/android/qr.png -camera-front none
+          script: python3 qa/android/runtime_test.py
+      - name: Preserve actual runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-scan-runtime-evidence
+          path: qa-evidence/
+          retention-days: 7
+          if-no-files-found: warn

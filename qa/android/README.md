@@ -1,0 +1,5 @@
+# Pocket Scan Android runtime QA
+
+Tests the exact signed APK from build 47753861648 (artifact expires 10 December 2026), with SHA-256 verified before installation. The public candidate branch is unchanged. The QA runner uses an isolated standard hosted Android 35 x86_64 emulator. A synthetic public address is encoded in the supplied QR image; the emulator provides that image as camera input. The test exercises Android permission denial, the actual QR scanner path, address validation, five synthetic scenarios and the disabled wallet boundary. It disables emulator network access before opening the app. It does not test physical optics, wallet connect/sign, live Solana/CoinGecko calls, or merchant operations. Actual screenshots, UI XML and aggregate pass/fail results are uploaded even on failure. No credentials or real wallet are supplied.
+
+The staging APK intentionally disables wallet connection. A separate emulator-only build with an official fake wallet and nonfinancial message signature verification is required for the contest. Do not treat this smoke test as evidence of that requirement.
