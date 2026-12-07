@@ -41,7 +41,7 @@ jobs:
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose qa-input/Pocket-Scan-staging.apk | tee qa-evidence/apk-signature.txt
           base64 --decode qa/android/qr.png.b64 > qa/android/qr.png
-          echo 'f2ff55ab7a3f1ba5f29fc34ec9ed53b858d6527b43dc70a548f880fd1a12dbf0  qa/android/qr.png' | sha256sum -c
+          echo '0c372fcc870dfad0bbe986ef81c00df47553150ab97fda9380901dd3e0ceca58  qa/android/qr.png' | sha256sum -c
           python3 -m py_compile qa/android/runtime_test.py
       - name: Prepare and diagnose KVM on disposable hosted runner
         shell: bash

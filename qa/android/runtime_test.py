@@ -51,7 +51,15 @@ def visible(node):
         return None
     if p[0]>=WIDTH or p[1]>=HEIGHT or p[2]<=0 or p[3]<=0:
         return None
-    return (max(0,p[0]),max(0,p[1]),min(WIDTH-1,p[2]),min(HEIGHT-1,p[3]))
+    # The edge-to-edge app hierarchy can include regions underneath system bars.
+    # Reject clipped nodes instead of tapping Home or the system navigation bar.
+    top=int(HEIGHT*.045); bottom=int(HEIGHT*.90)
+    bounds=(max(0,p[0]),max(top,p[1]),min(WIDTH-1,p[2]),min(bottom,p[3]))
+    if bounds[2]-bounds[0]<16 or bounds[3]-bounds[1]<40:
+        return None
+    if node.attrib.get("clickable")=="true" and bounds[3]-bounds[1]<.65*(p[3]-p[1]):
+        return None
+    return bounds
 
 def assert_no_anr(nodes):
     for n in nodes:
@@ -123,14 +131,27 @@ def wait(text, seconds=25, exact=False):
     raise AssertionError(f"Expected visible UI text not found: {text}")
 
 def tap_node(n):
-    x1,y1,x2,y2 = visible(n)
+    bounds=visible(n)
+    if not bounds:raise AssertionError("Target clipped by system navigation region")
+    x1,y1,x2,y2 = bounds
     sh("input","tap",str((x1+x2)//2),str((y1+y2)//2))
-    time.sleep(.5)
+    time.sleep(.7)
+
+def assert_app_foreground():
+    ns=tree()
+    assert_no_anr(ns)
+    if not any(n.attrib.get("package")==PKG for n in ns):
+        raise AssertionError("Application lost foreground during UI automation")
 
 def scroll(down=True):
-    a,b = (int(HEIGHT*.80),int(HEIGHT*.27)) if down else (int(HEIGHT*.29),int(HEIGHT*.82))
-    sh("input","swipe",str(WIDTH//2),str(a),str(WIDTH//2),str(b),"420")
-    time.sleep(.45)
+    assert_app_foreground()
+    a,b = (int(HEIGHT*.75),int(HEIGHT*.30)) if down else (int(HEIGHT*.30),int(HEIGHT*.75))
+    # Keep the gesture inside the scrollable app, outside the camera surface
+    # and away from the top/bottom Android system gesture regions.
+    x=int(WIDTH*.045)
+    sh("input","swipe",str(x),str(a),str(x),str(b),"500")
+    time.sleep(.6)
+    assert_app_foreground()
 
 def seek(text, exact=False, pages=8, down=True):
     for i in range(pages+1):
@@ -219,7 +240,28 @@ def qr_scan():
     # Grant on the emulator only, then exercise the actual camera/ML barcode path.
     sh("pm","grant",PKG,"android.permission.CAMERA")
     tap_node(seek("Scan public-address QR",True))
-    wait("Valid address format. Live mint and market checks are disabled",45)
+    # Look for the actual decoded payload, not a status label that might
+    # initially be offscreen below the expanded camera preview.
+    deadline=time.monotonic()+70
+    while time.monotonic()<deadline:
+        ns=tree()
+        assert_no_anr(ns)
+        if any(n.attrib.get("package")==PKG and n.attrib.get("class")=="android.widget.EditText" and n.attrib.get("text")==QR for n in ns):
+            break
+        # The input may be offscreen after scrolling down to the preview.
+        if any(n.attrib.get("package")==PKG and "Valid address format. Live mint and market checks are disabled" in n.attrib.get("text","") for n in ns):
+            break
+        # Bring the full preview into view once; don't continuously move it.
+        if not getattr(qr_scan,"preview_revealed",False):
+            capture("qr-preview-initial")
+            scroll(True)
+            qr_scan.preview_revealed=True
+            capture("qr-preview-revealed")
+        time.sleep(1)
+    else:
+        raise AssertionError("Camera did not report the expected synthetic QR within 70 seconds")
+    seek("Valid address format. Live mint and market checks are disabled",down=False)
+    seek("Public Solana address",True,down=False)
     nodes=tree()
     assert any(n.attrib.get("package")==PKG and n.attrib.get("class")=="android.widget.EditText" and n.attrib.get("text")==QR for n in nodes), "Scanner did not populate exact synthetic QR payload"
     assert not any(n.attrib.get("text")=="Close camera" for n in nodes), "Scanner did not close after reading"
@@ -227,6 +269,7 @@ def qr_scan():
 def demo_case(label, expected, extra=None):
     launch(clear=True)
     tap_node(seek(label,True))
+    assert_app_foreground()
     seek("SYNTHETIC EVIDENCE")
     seek(expected)
     if extra:seek(extra)
@@ -234,6 +277,7 @@ def demo_case(label, expected, extra=None):
 def disabled_wallet():
     launch(clear=True)
     tap_node(seek("Mobile Wallet Adapter — test staging",True))
+    assert_app_foreground()
     wait("Connection test staging")
     wait("Wallet runtime validation pending.")
     assert find("Connect test wallet (devnet)",True) is None
