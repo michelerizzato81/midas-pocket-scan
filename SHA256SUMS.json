@@ -28,5 +28,6 @@
   "src/uniwind-types.d.ts": "32c94b4b1c2f576ff04d0ca02e0dfe5bc8e09de4ef6a9632f780d60513db87bd",
   "tests/model.test.ts": "6beb16789e743aecb8f3ca301dc0655b6d3a306b91ebd67c5d15b5ccc5ce9364",
   "package-lock.json": "99b6e5a4dab358d67bac58754cde234d6d17d42da12eaa60e1e23303812c561f",
+  ".github/workflows/android-apk.yml": "e1d29216d4739bcc0b18b9f3258267750e51e23d1811f09c7c6ac5e95a6c1f87",
   ".env.example": "f7e961601a9c39887926bcce1dfd31b1bb5237534bb4814b971b8ba8c6e220ab"
 }

@@ -1,0 +1,61 @@
+name: Pocket Scan Android candidate
+
+# Manual staging build: do not automatically publish or deploy.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pocket-scan-android-staging
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CI: 'true'
+      EXPO_NO_TELEMETRY: '1'
+      GRADLE_OPTS: '-Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install pinned dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Model tests
+        run: npm test
+      - name: Type check
+        run: npm run typecheck
+      - name: Generate native Android project
+        run: npx --no-install expo prebuild --platform android --no-install
+      - name: Build bundled test APK
+        working-directory: android
+        run: |
+          ./gradlew --no-daemon --max-workers=2 :app:assembleRelease
+      - name: Verify APK and produce checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          test -s "$APK"
+          mkdir -p build-artifacts
+          cp "$APK" build-artifacts/Pocket-Scan-staging.apk
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose build-artifacts/Pocket-Scan-staging.apk
+          cd build-artifacts
+          sha256sum Pocket-Scan-staging.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocket-scan-staging-apk
+          path: build-artifacts/
+          retention-days: 3
+          if-no-files-found: error
