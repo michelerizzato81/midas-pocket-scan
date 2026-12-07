@@ -10,7 +10,7 @@ APK="wallet-build/qa-only.apk"
 OUT=pathlib.Path("wallet-evidence")
 OUT.mkdir(exist_ok=True)
 RESULTS=[]
-MSG=("MIDAS Pocket Scan QA run "+os.environ["GITHUB_RUN_ID"]+": offline test only. No transaction or authorization.").encode()
+MSG=("MIDAS Pocket Scan QA run "+os.environ.get("POCKET_SCAN_BUILT_RUN_ID",os.environ["GITHUB_RUN_ID"])+": offline test only. No transaction or authorization.").encode()
 
 def cmd(*args,timeout=40,binary=False):
  p=subprocess.run(args,capture_output=True,timeout=timeout)

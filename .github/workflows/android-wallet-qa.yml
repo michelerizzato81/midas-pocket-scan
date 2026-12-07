@@ -4,8 +4,7 @@ on:
     branches:
       - qa/android-wallet
     paths:
-      - 'qa/wallet/**'
-      - '.github/workflows/android-wallet-qa.yml'
+      - 'qa/wallet/WalletTest.tsx.in'
   workflow_dispatch:
 
 permissions:
@@ -123,7 +122,8 @@ jobs:
             sudo chmod 0600 /dev/kvm
             ls -l /dev/kvm
             test -r /dev/kvm && test -w /dev/kvm
-            "$ANDROID_HOME/emulator/emulator" -accel-check
+            python3 -c 'import os,fcntl; fd=os.open("/dev/kvm",os.O_RDWR); v=fcntl.ioctl(fd,0xAE00); os.close(fd); print("KVM API version:",v); assert v==12'
+            # The emulator action installs the SDK emulator binary afterward.
           } 2>&1 | tee wallet-evidence/kvm-diagnostic.txt
       - name: Verify connect, fixed test message signature and disconnect
         uses: reactivecircus/android-emulator-runner@v2

@@ -1,0 +1,119 @@
+name: Pocket Scan wallet runtime retry (preserved QA APK)
+on:
+  push:
+    branches:
+      - qa/android-wallet
+    paths:
+      - '.github/workflows/android-wallet-retry.yml'
+      - 'qa/wallet/wallet_test.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pocket-scan-wallet-runtime-retry
+  cancel-in-progress: false
+
+jobs:
+  wallet-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CI: 'true'
+      EXPO_NO_TELEMETRY: '1'
+      POCKET_SCAN_BUILT_RUN_ID: '47801585819'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check expected signed QA build artifact
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p wallet-evidence
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$POCKET_SCAN_BUILT_RUN_ID"
+          test "$(gh api "$endpoint" --jq .head_sha)" = "dffec03be9826e04e6f86b37e2f1472232bf49b9"
+          ready=0
+          for i in $(seq 1 36); do
+            if gh api "$endpoint/artifacts" --jq '.artifacts[] | select(.name=="pocket-scan-qa-only-apk" and .expired==false) | .id' | grep -Eq '^[0-9]+$'; then
+              ready=1
+              break
+            fi
+            if [ "$(gh api "$endpoint" --jq .status)" = completed ]; then
+              echo 'BLOCKED: previous build completed without the signed QA APK'
+              exit 2
+            fi
+            sleep 20
+          done
+          test "$ready" = 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocket-scan-qa-only-apk
+          run-id: 47801585819
+          github-token: ${{ github.token }}
+          path: wallet-build
+      - name: Verify preserved QA-only APK
+        run: |
+          set -euo pipefail
+          mkdir -p wallet-evidence
+          cd wallet-build
+          sha256sum -c SHA256SUMS.txt
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose qa-only.apk | tee ../wallet-evidence/qa-apk-signature.txt
+      - name: Prepare and diagnose KVM on disposable hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p wallet-evidence
+          {
+            id
+            grep -m1 -E 'vmx|svm' /proc/cpuinfo || true
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0660"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            sudo udevadm settle --timeout=30
+            for i in $(seq 1 30); do
+              if [ -c /dev/kvm ]; then break; fi
+              sleep 1
+            done
+            if [ ! -c /dev/kvm ]; then
+              echo 'BLOCKED: host did not expose a KVM character device'
+              exit 2
+            fi
+            sudo chown "$(id -un):$(id -gn)" /dev/kvm
+            sudo chmod 0600 /dev/kvm
+            ls -l /dev/kvm
+            test -r /dev/kvm && test -w /dev/kvm
+            python3 -c 'import os,fcntl; fd=os.open("/dev/kvm",os.O_RDWR); v=fcntl.ioctl(fd,0xAE00); os.close(fd); print("KVM API version:",v); assert v==12'
+            # The emulator action installs the SDK emulator binary afterward.
+          } 2>&1 | tee wallet-evidence/kvm-diagnostic.txt
+      - name: Verify connect, fixed test message signature and disconnect
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          profile: pixel_2
+          cores: 4
+          ram-size: 4096M
+          enable-hw-keyboard: true
+          disable-animations: true
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none -camera-front none
+          script: python3 qa/wallet/wallet_test.py
+      - name: Preserve QA evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-scan-fake-wallet-evidence
+          path: wallet-evidence/
+          retention-days: 7
+          if-no-files-found: warn
