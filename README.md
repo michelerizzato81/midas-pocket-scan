@@ -2,6 +2,14 @@
 
 A native Android Solana public-mint evidence inspector built from the official Solana Mobile Expo wallet template during the Long Tail hackathon. Scan a bare public-address QR or enter an address, validate its format, then explicitly request token evidence. No trade or financial recommendation. Never enter private keys or seed phrases.
 
+## Review in one place
+
+- [Installable APK](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/device-review-2026-12-07/Pocket-Scan-device-review.apk) and [release SHA-256 manifest](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/device-review-2026-12-07/SHA256SUMS.txt).
+- [67-second public wallet-flow demonstration](https://x.com/michelerizzato_/status/2130000445972095382).
+- [Exact tested source revision](https://github.com/michelerizzato81/midas-pocket-scan/tree/device-review-2026-12-07) and [runtime evidence](evidence/ANDROID_DEVICE_REVIEW_RUNTIME.json).
+
+Reviewers can use their own authorized CoinGecko key and the supplied loopback backend via ADB reverse. The key stays server-side. The wallet flow is a separate, fixed-message Devnet Fake Wallet review flow. The signed APK passed Android 15 emulator tests, not a physical Seeker test. The offline wallet identity warning and limitations are documented below. Do not ignore identity warnings on real wallets.
+
 ## Status and verified evidence
 
 The earlier V8.1 laboratory APK passed virtual-camera QR decoding, official Fake Wallet connection, independent verification of a fixed 64-byte Ed25519 message signature, and public Solana RPC / CoinGecko price retrieval on Android 15. See evidence/ANDROID_V81_RUNTIME.json. The distinct review candidate in this branch replaces the fixed public diagnostic with an address-selected local backend. Its backend passed 12 offline tests and one actual authenticated CoinGecko/Solana HTTP loopback inspection on 7 December 2026 (evidence/AUTHORIZED_HTTP_TEST.json). The app-side contract/transport suite passed 42 local tests with injected replies. The exact device-compatible review APK has now passed the isolated Android 15 end-to-end regression. See the dated evidence below.
@@ -37,7 +45,7 @@ Native Expo camera scanning, finalized read-only getAccountInfo, classic SPL min
 
 ## Build window and submission
 
-Independent project started 6 December 2026. AI-assisted implementation. Not submitted yet. The review APK and authenticated backend-connected emulator runtime passed. Public video-platform publication and submission remain outstanding. No claim of prize eligibility or acceptance. The old laboratory runtime evidence is not evidence for the changed APK.
+Independent project started 6 December 2026. AI-assisted implementation. Submitted to the Long Tail Seeker Mobile Apps track on 7 December 2026; the Superteam Earn portal confirmed receipt. The exact device-review APK and authenticated backend-connected emulator runtime passed. Receipt is not a determination of eligibility, selection or prize award. The earlier laboratory results remain distinct from the tested device-review APK.
 
 References: https://docs.solanamobile.com/ ; https://docs.coingecko.com/reference/simple-token-price ; https://solana.com/docs/rpc/http/getaccountinfo
 
@@ -67,7 +75,7 @@ The images are from the exact tested device-review APK. No private credentials, 
 
 ## Demonstration evidence
 
-The updated 67-second 1920 × 1080 demonstration was produced from actual test screenshots and aggregate runtime facts, not a continuous screen recording. All 1,608 frames decoded. The Fake Wallet identity warning is explicitly disclosed. [Video validation](evidence/DEVICE_REVIEW_VIDEO_VALIDATION.json). [Download the verified 67-second MP4](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/device-review-2026-12-07/MIDAS_Pocket_Scan_Verified_Review.mp4) from the same public review prerelease. The contest's separate X/YouTube/Loom video link is still pending. No claim of submission or prize eligibility.
+The updated 67-second 1920 × 1080 demonstration was produced from actual test screenshots and aggregate runtime facts, not a continuous screen recording. All 1,608 frames decoded. The Fake Wallet identity warning is explicitly disclosed. [Video validation](evidence/DEVICE_REVIEW_VIDEO_VALIDATION.json). [Download the verified 67-second MP4](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/device-review-2026-12-07/MIDAS_Pocket_Scan_Verified_Review.mp4) from the same public review prerelease. [Public 67-second demo on X](https://x.com/michelerizzato_/status/2130000445972095382) — publication and playback verified on 7 December 2026; the public embed returned HTTP 200. This is the video linked in the submitted entry. No claim of prize eligibility.
 
 
 ## Independent public download verification
