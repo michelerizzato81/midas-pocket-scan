@@ -1,0 +1,59 @@
+import { useState } from 'react';
+import { Text,View,Pressable,StyleSheet,ScrollView } from 'react-native';
+import Constants from 'expo-constants';
+import { QueryClient,QueryClientProvider } from '@tanstack/react-query';
+import { getBase64Decoder } from '@solana/kit';
+import { MobileWalletProvider,createSolanaDevnet,useMobileWallet } from '@wallet-ui/react-native-kit';
+
+const enabled=process.env.EXPO_PUBLIC_POCKET_SCAN_WALLET_QA==='1' &&
+  Constants.expoConfig?.android?.package==='it.midas.pocketscan.qa';
+const runId=process.env.EXPO_PUBLIC_POCKET_SCAN_QA_RUN;
+const message='MIDAS Pocket Scan QA run '+runId+': offline test only. No transaction or authorization.';
+const cluster=createSolanaDevnet({label:'Devnet',url:'https://api.devnet.solana.com'});
+const identity={name:'MIDAS Pocket Scan QA',uri:'midas-pocket-scan-qa://wallet-test'};
+const queryClient=new QueryClient({defaultOptions:{queries:{retry:false,refetchOnWindowFocus:false}}});
+
+function WalletActions(){
+ const {account,connect,disconnect,signMessages}=useMobileWallet();
+ const [status,setStatus]=useState('Disconnected test wallet');
+ const [payload,setPayload]=useState('');
+ const [signedAddress,setSignedAddress]=useState('');
+ const [busy,setBusy]=useState(false);
+ const act=async(kind:'connect'|'sign'|'disconnect')=>{
+  if(busy)return;
+  setBusy(true);setPayload('');setSignedAddress('');
+  try{
+   if(kind==='connect'){await connect();setStatus('Connected test wallet');}
+   else if(kind==='disconnect'){await disconnect();setStatus('Disconnected test wallet');}
+   else {
+    if(!account)throw Error('Connect a test wallet first');
+    const address=String(account.address);
+    const bytes=await signMessages(new TextEncoder().encode(message));
+    if(!bytes||!bytes.length)throw Error('Empty payload');
+    setSignedAddress(address);
+    setPayload(getBase64Decoder().decode(bytes));
+    setStatus('Signed test payload returned');
+   }
+  }catch{setStatus(kind==='connect'?'Test connection declined or unavailable':kind==='sign'?'Test signature declined or unavailable':'Test disconnect failed');}
+  finally{setBusy(false);}
+ };
+ return <ScrollView contentContainerStyle={s.body}>
+  <Text style={s.title}>Wallet QA — emulator only</Text>
+  <Text style={s.text}>Use only the official Fake Wallet in an isolated emulator. Never use a funded wallet or enter a seed phrase.</Text>
+  <Text style={s.note}>Devnet · no transaction or fund movement</Text>
+  <Text style={s.text}>{status}</Text>
+  {account&&<Text selectable style={s.text}>Connected address: {String(account.address)}</Text>}
+  {!account&&<Pressable disabled={busy} style={s.button} onPress={()=>void act('connect')}><Text style={s.text}>Connect Fake Wallet</Text></Pressable>}
+  {account&&<>
+   <Text style={s.text}>{message}</Text>
+   <Pressable disabled={busy} style={s.button} onPress={()=>void act('sign')}><Text style={s.text}>Sign fixed QA message</Text></Pressable>
+   {payload!==''&&<View style={s.card}><Text selectable style={s.text}>Signed address: {signedAddress}</Text><Text selectable style={s.text}>Signed payload: {payload}</Text></View>}
+   <Pressable disabled={busy} style={s.button} onPress={()=>void act('disconnect')}><Text style={s.text}>Disconnect test wallet</Text></Pressable>
+  </>}
+ </ScrollView>;
+}
+export default function WalletTest(){
+ if(!enabled||!runId||!/^\d+$/.test(runId))return <View style={s.body}><Text style={s.note}>Wallet QA disabled outside the separate emulator build.</Text></View>;
+ return <QueryClientProvider client={queryClient}><MobileWalletProvider cluster={cluster} identity={identity}><WalletActions/></MobileWalletProvider></QueryClientProvider>;
+}
+const s=StyleSheet.create({body:{padding:20,gap:12,paddingBottom:36},title:{color:'#f0f7ff',fontSize:24,fontWeight:'700'},text:{color:'#e2edf8',fontSize:15,lineHeight:21},note:{color:'#79dbbf',fontSize:14},card:{gap:8},button:{padding:12,backgroundColor:'#28485e',borderRadius:8}});
