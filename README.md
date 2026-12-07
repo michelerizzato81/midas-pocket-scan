@@ -34,3 +34,15 @@ The released APK's wallet path is restricted to the tested laboratory emulator m
 References: [Solana Mobile](https://docs.solanamobile.com/) · [CoinGecko API](https://docs.coingecko.com/reference/simple-token-price) · [Solana RPC](https://solana.com/docs/rpc/http/getaccountinfo).
 
 Not submitted yet. This is a verified emulator-review prerelease, not a claim that the separate device-compatible build or all contest requirements have been completed.
+
+
+## Screenshots — exact verified emulator review build
+
+These four images were captured during the actual V9.1 Android runtime test, not generated mock-ups. The QR fixture is synthetic; the selected USDC mint is public. No raw signature record, API key, personal wallet address or live market price is included.
+
+![Public-address inspector](screenshots/01-public-address.png)
+![Decoded synthetic QR](screenshots/02-decoded-qr.png)
+![Single fixed-message request in official Fake Wallet](screenshots/03-fixed-message.png)
+![Explicit selected-mint backend inspection](screenshots/04-backend-inspection.png)
+
+**Wallet identity limitation:** the disposable Fake Wallet authorization screen reported "Verification failed" in this offline emulator test. The test harness checked the displayed expected app name, URI and Devnet cluster before consenting, and independently verified the returned 64-byte Ed25519 signature. That establishes the laboratory connect/sign path, not independently verified dapp identity, a trusted production wallet, or a physical Seeker test. Do not ignore verification warnings on a real wallet.
