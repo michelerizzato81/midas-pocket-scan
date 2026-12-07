@@ -52,7 +52,8 @@
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
-      ]
+      ],
+      "./plugins/with-loopback-backend.js"
     ],
     "scheme": "midas-pocket-scan-lab",
     "slug": "midas-pocket-scan-lab",
