@@ -58,23 +58,85 @@ jobs:
           test -s "$APK"
           "$APKSIGNER" verify --verbose "$APK"
           sha256sum "$APK" > wallet-evidence/qa-apk-sha256.txt
-      - name: Enable KVM for disposable emulator
+      - name: Preserve signed QA-only APK
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          test -r /dev/kvm && test -w /dev/kvm
+          set -euo pipefail
+          mkdir -p wallet-build
+          cp android/app/build/outputs/apk/release/app-release.apk wallet-build/qa-only.apk
+          cd wallet-build
+          sha256sum qa-only.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocket-scan-qa-only-apk
+          path: wallet-build/
+          retention-days: 7
+          if-no-files-found: error
+
+  wallet-runtime:
+    needs: wallet
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocket-scan-qa-only-apk
+          path: wallet-build
+      - name: Verify preserved QA-only APK
+        run: |
+          set -euo pipefail
+          mkdir -p wallet-evidence
+          cd wallet-build
+          sha256sum -c SHA256SUMS.txt
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose qa-only.apk | tee ../wallet-evidence/qa-apk-signature.txt
+      - name: Prepare and diagnose KVM on disposable hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p wallet-evidence
+          {
+            id
+            grep -m1 -E 'vmx|svm' /proc/cpuinfo || true
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0660"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            sudo udevadm settle --timeout=30
+            for i in $(seq 1 30); do
+              if [ -c /dev/kvm ]; then break; fi
+              sleep 1
+            done
+            if [ ! -c /dev/kvm ]; then
+              echo 'BLOCKED: host did not expose a KVM character device'
+              exit 2
+            fi
+            sudo chown "$(id -un):$(id -gn)" /dev/kvm
+            sudo chmod 0600 /dev/kvm
+            ls -l /dev/kvm
+            test -r /dev/kvm && test -w /dev/kvm
+            "$ANDROID_HOME/emulator/emulator" -accel-check
+          } 2>&1 | tee wallet-evidence/kvm-diagnostic.txt
       - name: Verify connect, fixed test message signature and disconnect
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
-          target: google_apis
+          api-level: 34
+          target: default
           arch: x86_64
-          profile: pixel_7_pro
-          cores: 2
-          ram-size: 3072M
+          profile: pixel_2
+          cores: 4
+          ram-size: 4096M
+          enable-hw-keyboard: true
           disable-animations: true
-          emulator-boot-timeout: 360
+          emulator-boot-timeout: 600
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none -camera-front none
           script: python3 qa/wallet/wallet_test.py
       - name: Preserve QA evidence only

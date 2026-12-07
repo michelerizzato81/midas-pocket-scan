@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 PKG="it.midas.pocketscan.qa"
 FAKE="com.solana.mobilewalletadapter.fakewallet"
-APK="android/app/build/outputs/apk/release/app-release.apk"
+APK="wallet-build/qa-only.apk"
 OUT=pathlib.Path("wallet-evidence")
 OUT.mkdir(exist_ok=True)
 RESULTS=[]
@@ -24,28 +24,32 @@ def nodes():
  last=None
  for _ in range(3):
   try:
+   sh("rm","-f","/sdcard/pocket-wallet-qa.xml")
    sh("uiautomator","dump","/sdcard/pocket-wallet-qa.xml",timeout=22)
-   return list(ET.fromstring(adb("exec-out","cat","/sdcard/pocket-wallet-qa.xml",binary=True)).iter("node"))
+   ns=list(ET.fromstring(adb("exec-out","cat","/sdcard/pocket-wallet-qa.xml",binary=True)).iter("node"))
+   if not ns:raise RuntimeError("Empty UI tree")
+   return ns
   except Exception as e:last=e;time.sleep(.4)
  raise RuntimeError(f"UI dump unavailable: {type(last).__name__}")
 def val(n):return n.attrib.get("text","") or n.attrib.get("content-desc","")
 def rect(n):
  a=list(map(int,re.findall(r"\d+",n.attrib.get("bounds",""))))
- if len(a)!=4 or a[2]<=a[0] or a[3]<=a[1] or a[0]>=1080 or a[1]>=2340:return None
+ if len(a)!=4 or a[2]<=a[0] or a[3]<=a[1] or a[0]>=WIDTH or a[1]>=HEIGHT:return None
  return a
 def match(ns,txt,pkg=None,exact=True):
  return next((n for n in ns if rect(n) and (pkg is None or n.attrib.get("package")==pkg) and (val(n).casefold()==txt.casefold() if exact else txt.casefold() in val(n).casefold())),None)
 def tap(n):
  x1,y1,x2,y2=rect(n)
- sh("input","tap",str((x1+min(x2,1079))//2),str((y1+min(y2,2339))//2))
+ sh("input","tap",str((x1+min(x2,WIDTH-1))//2),str((y1+min(y2,HEIGHT-1))//2))
  time.sleep(.6)
 def swipe(down=True):
- sh("input","swipe","540","1872" if down else "600","540","620" if down else "1872","400")
+ sh("input","swipe",str(WIDTH//2),str(int(HEIGHT*(.80 if down else .28))),str(WIDTH//2),str(int(HEIGHT*(.28 if down else .80))),"400")
  time.sleep(.5)
 def wait(txt,pkg=PKG,exact=True,seconds=50):
  end=time.monotonic()+seconds
  while time.monotonic()<end:
-  n=match(nodes(),txt,pkg,exact)
+  ns=nodes();assert_no_anr(ns)
+  n=match(ns,txt,pkg,exact)
   if n is not None:return n
   time.sleep(.4)
  raise AssertionError(f"Missing UI: {txt}")
@@ -64,7 +68,7 @@ def fake_approve(stage):
  # Permit precisely the reviewed Fake Wallet buttons; never approve a transaction.
  deadline=time.monotonic()+100
  while time.monotonic()<deadline:
-  ns=nodes()
+  ns=nodes();assert_no_anr(ns)
   if any(match(ns,t,FAKE) is not None for t in ("Sign transaction(s)","Sending transaction(s)","Send transaction to cluster")):
    raise AssertionError("Transaction prompt forbidden")
   if stage=="connect" and match(ns,"Authorize dapp",FAKE) is not None:
@@ -79,6 +83,25 @@ def fake_approve(stage):
     capture("fake-wallet-sign-message");tap(btn);return
   time.sleep(.5)
  raise AssertionError("Expected Fake Wallet "+stage+" prompt not observed")
+def assert_no_anr(ns):
+ for n in ns:
+  title=n.attrib.get("text","")
+  if n.attrib.get("package")=="android" and n.attrib.get("resource-id")=="android:id/alertTitle" and ("isn't responding" in title.casefold() or "keeps stopping" in title.casefold()):
+   raise RuntimeError("System/application UI blocked: "+title)
+def environment_ready():
+ end=time.monotonic()+120
+ last="boot incomplete"
+ while time.monotonic()<end:
+  try:
+   if sh("getprop","sys.boot_completed")!="1":
+    time.sleep(2);continue
+   sh("pm","path","android")
+   ns=nodes()
+  except Exception as e:
+   last=str(e)[:250];time.sleep(2);continue
+  assert_no_anr(ns)
+  return
+ raise RuntimeError("Android readiness failed: "+last)
 def decode58(s):
  a="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
  n=0
@@ -91,6 +114,11 @@ try:
  active=[l.split()[0] for l in adb("devices").splitlines()[1:] if l.endswith("\tdevice")]
  assert len(active)==1 and active[0].startswith("emulator-"),"Require a disposable emulator only"
  serial=active[0]
+ sh("input","keyevent","82")
+ sizes=re.findall(r"(\d+)x(\d+)",sh("wm","size"))
+ assert sizes,"Display dimensions unavailable"
+ WIDTH,HEIGHT=map(int,sizes[-1])
+ environment_ready()
  assert "Success" in adb("install",APK,timeout=120)
  # Official CLI catalog package, pinned to the previously reviewed CLI release.
  cmd("npm","exec","--yes","--package=solana-mobile@0.6.0","--","solana-mobile","device","install","fakewallet","--device",serial,timeout=240)
@@ -104,8 +132,7 @@ try:
  sh("svc","wifi","disable")
  sh("svc","data","disable")
  assert sh("settings","get","global","airplane_mode_on")=="1"
- sh("input","keyevent","82")
- sh("wm","size","1080x2340");sh("wm","density","420")
+ environment_ready()
  sh("am","start","-W","-a","android.intent.action.VIEW","-d","midas-pocket-scan-qa://wallet-test",PKG,timeout=40)
  wait("Wallet QA — emulator only")
  passed("install_qa_build_and_fake_wallet")
@@ -142,6 +169,13 @@ except Exception as e:
   if any(n.attrib.get("package")==PKG for n in nodes()):capture("qa-app-error")
  except Exception:pass
 finally:
+ for name,args in [("window-focus.txt",("shell","dumpsys","window","windows")),("activity-state.txt",("shell","dumpsys","activity","activities")),("startup-logcat.txt",("logcat","-d","-t","3000")),("crash-log.txt",("logcat","-d","-b","crash"))]:
+  try:
+   data=adb(*args,timeout=30)
+   if name=="startup-logcat.txt":
+    data="\n".join(l for l in data.splitlines() if any(t in l.lower() for t in ("pocketscan","fakewallet","reactnative","expo","androidruntime","anr","launcher","fatal exception")))
+   (OUT/name).write_text(data[-120000:]+"\n")
+  except Exception:pass
  summary={"checked_utc":datetime.now(timezone.utc).isoformat(),"mode":"isolated emulator and official Fake Wallet, fixed offline message","checks":RESULTS,
   "wallet_connect_verified":any(r["check"]=="fake_wallet_connect" and r["status"]=="PASS" for r in RESULTS),
   "wallet_signature_verified":any(r["check"]=="independent_ed25519_verification" and r["status"]=="PASS" for r in RESULTS),
