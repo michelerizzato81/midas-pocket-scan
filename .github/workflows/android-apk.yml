@@ -1,17 +1,17 @@
-name: Pocket Scan separate identity review CI
+name: Pocket Scan Workers identity review 0.1.2 CI
 
 # CI staging build ONLY: debug signer. Never publish as identity-verified.
 # The dedicated release-review signer is offline and is not uploaded to CI.
 on:
   push:
-    branches: ['review/verified-identity-20261207']
+    branches: ['review/identity-workers-20261207']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pocket-scan-identity-review
+  group: pocket-scan-workers-identity-review-012
   cancel-in-progress: false
 
 jobs:
@@ -53,15 +53,15 @@ jobs:
           APK=android/app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
           mkdir -p build-artifacts
-          cp "$APK" build-artifacts/Pocket-Scan-identity-CI.apk
+          cp "$APK" build-artifacts/Pocket-Scan-identity-012-CI.apk
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
           test -n "$APKSIGNER"
-          "$APKSIGNER" verify --verbose build-artifacts/Pocket-Scan-identity-CI.apk
+          "$APKSIGNER" verify --verbose build-artifacts/Pocket-Scan-identity-012-CI.apk
           cd build-artifacts
-          sha256sum Pocket-Scan-identity-CI.apk > SHA256SUMS.txt
+          sha256sum Pocket-Scan-identity-012-CI.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: pocket-scan-identity-ci-apk
+          name: pocket-scan-identity-012-ci-apk
           path: build-artifacts/
           retention-days: 30
           if-no-files-found: error

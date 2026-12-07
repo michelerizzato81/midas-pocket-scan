@@ -20,12 +20,12 @@
           "data": [
             {
               "scheme": "https",
-              "host": "michelerizzato81.github.io",
+              "host": "square-dawn-518c.rzzmhl1.workers.dev",
               "path": "/pocket-scan-review/"
             },
             {
               "scheme": "https",
-              "host": "michelerizzato81.github.io",
+              "host": "square-dawn-518c.rzzmhl1.workers.dev",
               "path": "/pocket-scan-review"
             }
           ],
@@ -34,7 +34,8 @@
             "DEFAULT"
           ]
         }
-      ]
+      ],
+      "versionCode": 2
     },
     "experiments": {
       "reactCompiler": true,
@@ -84,6 +85,6 @@
       "favicon": "./assets/images/favicon.png",
       "output": "static"
     },
-    "version": "0.1.1"
+    "version": "0.1.2"
   }
 }

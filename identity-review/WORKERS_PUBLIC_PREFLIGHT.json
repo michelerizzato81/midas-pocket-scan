@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-07T21:08:32.689348+00:00",
+  "origin": "https://square-dawn-518c.rzzmhl1.workers.dev",
+  "identity_uri": "https://square-dawn-518c.rzzmhl1.workers.dev/pocket-scan-review/",
+  "package_name": "it.midas.pocketscan.identityreview",
+  "certificate_sha256": "0D:B7:9F:41:46:66:77:90:2B:5F:36:6F:18:72:1D:6E:97:29:DC:62:B4:BE:96:FF:3F:61:08:A3:37:B8:AC:CB",
+  "http_status": 200,
+  "content_type": "application/json",
+  "no_redirect": true,
+  "statement_exact": true,
+  "statement_sha256": "f166603af6d4c8942fba46d53751f97088257a60f8383359ac485077306ba3ab",
+  "identity_page_http_status": 200,
+  "google_dal_linked": true,
+  "android_app_links_runtime_verified": false,
+  "wallet_runtime_verified": false,
+  "scope": "Live public HTTPS/Digital Asset Links preflight on EFESTO only; candidate APK build, signing and wallet runtime not yet verified."
+}

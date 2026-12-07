@@ -1,7 +1,9 @@
-# Identity review — separate candidate
+# Identity review 0.1.2 — separate laboratory candidate
 
-The submitted APK, submitted contest form, and main branch are unchanged. The new package `it.midas.pocketscan.identityreview` is separate and retains the disposable Devnet Fake Wallet fixed-message flow. A dedicated RSA-3072 signing certificate was generated on the participant's private computer; its private key is not in this repository or CI.
+The submitted APK, submitted contest form, main branch and 0.1.1 review branch remain unchanged. The package `it.midas.pocketscan.identityreview` and dedicated RSA-3072 signing certificate are retained. The private key remains on the participant's private computer and is not uploaded to CI.
 
-The intended domain is `michelerizzato81.github.io`, with identity URI `https://michelerizzato81.github.io/pocket-scan-review/`. The assetlinks statement here is staged only: it is not evidence that the file is deployed at the domain root. The CI APK is debug-signed staging output and must NOT be distributed as the identity-verified candidate. The final candidate requires local signing with the dedicated certificate, exact fingerprint verification, successful public HTTPS Digital Asset Links preflight, and native isolated Fake Wallet runtime confirmation. The previous warning must not be bypassed.
+The HTTPS identity URI is `https://square-dawn-518c.rzzmhl1.workers.dev/pocket-scan-review/`. A live public preflight verified the root Digital Asset Links statement, exact `application/json` Content-Type, no redirect, matching certificate and positive Google DAL result. See `WORKERS_PUBLIC_PREFLIGHT.json`. This addresses the document-loading incompatibility discussed in https://github.com/solana-mobile/digital-asset-links-android/issues/247 without modifying the official wallet.
 
-No physical device or new identity verification is claimed. No user funds, transactions or arbitrary signing. No contest submission changes.
+The new CI output is debug-signed staging only. It must not be presented as an identity-verified candidate. Local dedicated signing, APK fingerprint and version verification, native Android App Links and positive Fake Wallet identity verification with matching native UID are still required. Use only a disposable Devnet wallet and the fixed nonfinancial test message; never bypass a warning or authorize a real transaction.
+
+No physical-device, wallet-runtime or upstream merge claim is made. Historical evidence files refer to their earlier candidates, not 0.1.2.
