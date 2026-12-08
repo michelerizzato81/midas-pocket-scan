@@ -1,0 +1,103 @@
+{
+  "adb_server_port": 5038,
+  "mode": "playstore_original_verifier_tls_tunnel_observation",
+  "started_utc": "2026-12-08T13:17:26.026462+00:00",
+  "checks": {
+    "three_apk_signatures_verified": true,
+    "public_asset_links_exact_match": true,
+    "android_booted": "15",
+    "google_play_distribution_verified": true,
+    "guest_network_state_verified": true,
+    "exact_installed_apks_verified": true,
+    "diagnostic_apk_installed": true,
+    "guest_proxy_restored": true,
+    "diagnostic_package_removed": true,
+    "emergency_teardown_offline_and_disposable_state_cleared": true
+  },
+  "live_api_verified": false,
+  "submission_ready": false,
+  "real_wallet_used": false,
+  "transaction_requested": false,
+  "wallet_authorization_approved": false,
+  "signature_requested": false,
+  "wallet_identity_verified": false,
+  "android_app_links_verified": false,
+  "apk_sha256": "9652e3f8f525394208b52ba1ca7e84ba9eb8a30726b73706e3338a66ee3b2260",
+  "fakewallet_sha256": "550055426683c88aac246bef442bc8a37fe4986dca0b1ef475337dd7be6746e9",
+  "offline_guard_attempts": [
+    {
+      "attempt": 1,
+      "disable_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "data_command_status": "none",
+      "airplane": true,
+      "wifi_disabled": true,
+      "mobile_data_disabled": true
+    },
+    {
+      "attempt": 1,
+      "disable_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "data_command_status": "none",
+      "airplane": true,
+      "wifi_disabled": true,
+      "mobile_data_disabled": true
+    }
+  ],
+  "direct_original_verifier": {
+    "package": "it.midas.pocketscan.identityreview",
+    "actual_installed_cert_matches": true,
+    "uid_observed": true,
+    "scope": "Actual Android PackageManager; original DAL v1.0.4 sources; independent diagnostic app, not the official wallet",
+    "proxy_types": [
+      "DIRECT"
+    ],
+    "positive_trials": [
+      {
+        "verified": true,
+        "elapsed_ms": 1149
+      },
+      {
+        "verified": true,
+        "elapsed_ms": 39
+      },
+      {
+        "verified": true,
+        "elapsed_ms": 43
+      }
+    ],
+    "wrong_package_control": {
+      "verified": false,
+      "elapsed_ms": 41
+    },
+    "insecure_uri_control": {
+      "exception_chain": [
+        "CouldNotVerifyPackageException"
+      ],
+      "elapsed_ms": 0
+    },
+    "completed": true,
+    "instrumentation_returncode": 0,
+    "verified_trials": 3,
+    "negative_controls_pass": true
+  },
+  "completed": false,
+  "wallet_runtime_verified": false,
+  "error_type": "HTTPError",
+  "guest_proxy_restored": true,
+  "cleanup_before_emulator_stop_not_confirmed": false,
+  "emulator_stopped": true,
+  "tunnel_counts": {
+    "allowed_attempts": 1,
+    "connected": 1,
+    "rejected": 0
+  },
+  "tunnel_stopped": true,
+  "finished_utc": "2026-12-08T13:20:30.760552+00:00"
+}

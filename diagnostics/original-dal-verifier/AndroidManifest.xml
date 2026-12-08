@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="it.midas.daldiagnostic" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <queries><package android:name="it.midas.pocketscan.identityreview"/></queries>
+    <application android:label="MIDAS DAL Diagnostic" android:debuggable="false" android:allowBackup="false" android:usesCleartextTraffic="false"/>
+    <instrumentation android:name=".Probe" android:targetPackage="it.midas.daldiagnostic" android:functionalTest="true"/>
+</manifest>

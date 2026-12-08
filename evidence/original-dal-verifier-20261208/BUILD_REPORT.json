@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-08T13:14:54.298081+00:00",
+  "upstream_release_commit": "0b72f0a48798a464c331208eefea471141ed3214",
+  "source_from_main_git_object": "55f8cce3f5b4b310b6738a2daa65b74c8ed2f640",
+  "source_hashes_equal_to_release": {
+    "AssetLinksJSONParser.java": "a038c4d175810e6a7cf77b3349e7207e3375e0c25fd900aebf4ad07d44b0410e",
+    "AndroidAppPackageVerifier.java": "4a88756b8db0068ef79b8bf1c3d0006ad27ca10277786667cf57ce782e038a2e",
+    "StatementMatcher.java": "c57969840a4b1c90533c54fbd55c2456c5f6a7ceccc2b03343e960efea5fa7ee",
+    "AssetLinksGrammar.java": "7fc778e8e2e7c3ce386c43c43245ee1859124b3c258724dc568fa06ca086828d",
+    "URISourceVerifier.java": "0de66c41a9a29b6a1c0a64c0b47903a348200b635d21c03c31623467c3aa506d"
+  },
+  "apk_sha256": "17ff4f330b7a5781c1e31803c6395a27123e392e7ed336a2127962595eba2abc",
+  "size_bytes": 33105,
+  "signed_and_verified": true,
+  "diagnostic_only": true,
+  "uses_actual_package_manager": true,
+  "original_upstream_verifier_unmodified": true,
+  "one_time_key_removed": true,
+  "runtime_tested": false
+}
