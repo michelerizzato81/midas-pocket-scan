@@ -1,0 +1,10 @@
+{
+  "scope": "One bounded authorized public-mint backend session; no credential disclosure",
+  "requests_attempted": 1,
+  "listener_stopped": true,
+  "gateway_mode": "live",
+  "source_report_sha256": "cadb701310c4b93c1dd28e3ea57f9de33f86c76cb2c8184208929951503adb5d",
+  "ledger_rows_in_android_test_window": 1,
+  "ledger_kind": "upstream",
+  "analyst_plan_independently_verified": false
+}
