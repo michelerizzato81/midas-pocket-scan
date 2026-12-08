@@ -1,0 +1,212 @@
+{
+  "adb_server_port": 5038,
+  "mode": "playstore_verified_devnet_message_and_public_backend_separate_qr_evidence",
+  "started_utc": "2026-12-08T13:51:32.102459+00:00",
+  "checks": {
+    "three_apk_signatures_verified": true,
+    "public_asset_links_exact_match": true,
+    "host_tunnel_tls_and_statement_verified": true,
+    "android_booted": "15",
+    "google_play_distribution_verified": true,
+    "guest_network_state_verified": true,
+    "exact_installed_apks_verified": true,
+    "prior_exact_apk_verifier_evidence_checked": true,
+    "lab_app_launched_offline": true,
+    "dedicated_adb_reverse_mapping_verified": true,
+    "guest_proxy_configured": true,
+    "lab_app_launched": true,
+    "connection_request_opened_without_approval": true,
+    "wallet_prompt_observed_without_approval": true,
+    "single_verified_test_connection_approved": true,
+    "wallet_connected": true,
+    "single_message_approved": true,
+    "fixed_message_ed25519_verified": true,
+    "guest_proxy_restored": true,
+    "dedicated_reverse_mapping_removed": true,
+    "identity_transport_stopped_before_api": true,
+    "wallet_test_state_cleared_before_public_inspection": true,
+    "prior_exact_apk_camera_evidence_verified": true,
+    "one_shot_backend_reverse_verified": true,
+    "canonical_usdc_explicitly_selected": true,
+    "backend_inspection_explicitly_requested_once": true,
+    "in_app_authenticated_backend_usdc_verified": true,
+    "one_shot_backend_reverse_removed": true,
+    "emergency_teardown_offline_and_disposable_state_cleared": true
+  },
+  "live_api_verified": true,
+  "submission_ready": false,
+  "real_wallet_used": false,
+  "transaction_requested": false,
+  "wallet_authorization_approved": true,
+  "signature_requested": true,
+  "wallet_identity_verified": true,
+  "android_app_links_verified": false,
+  "apk_sha256": "9652e3f8f525394208b52ba1ca7e84ba9eb8a30726b73706e3338a66ee3b2260",
+  "fakewallet_sha256": "550055426683c88aac246bef442bc8a37fe4986dca0b1ef475337dd7be6746e9",
+  "host_tunnel_preflight": {
+    "http_status": 200,
+    "mime_exact": true,
+    "elapsed_ms": 130,
+    "body_sha256": "f166603af6d4c8942fba46d53751f97088257a60f8383359ac485077306ba3ab"
+  },
+  "offline_guard_attempts": [
+    {
+      "attempt": 1,
+      "disable_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "data_command_status": "none",
+      "airplane": true,
+      "wifi_disabled": true,
+      "mobile_data_disabled": true
+    },
+    {
+      "attempt": 1,
+      "disable_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "data_command_status": "none",
+      "airplane": true,
+      "wifi_disabled": true,
+      "mobile_data_disabled": true
+    },
+    {
+      "attempt": 1,
+      "disable_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "data_command_status": "none",
+      "airplane": true,
+      "wifi_disabled": true,
+      "mobile_data_disabled": true
+    },
+    {
+      "attempt": 1,
+      "disable_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "data_command_status": "none",
+      "airplane": true,
+      "wifi_disabled": true,
+      "mobile_data_disabled": true
+    }
+  ],
+  "prior_verifier_evidence_sha256": "a636398c2b3d8826d03288c3c799e010141806e2c7526e04e312662614fda565",
+  "app_start_attempts": [
+    {
+      "attempt": 1,
+      "start_returncode": 0,
+      "start_status_ok": false,
+      "foreground": "it.midas.pocketscan.identityreview",
+      "lab_text_nodes": 0,
+      "known_home_controls": []
+    },
+    {
+      "attempt": 1,
+      "start_returncode": 0,
+      "start_status_ok": true,
+      "foreground": "it.midas.pocketscan.identityreview"
+    }
+  ],
+  "reverse_list_diagnostic": {
+    "nonempty_rows": 1,
+    "field_counts": [
+      3
+    ],
+    "endpoint_tokens": [
+      [
+        "tcp:18851",
+        "tcp:18851"
+      ]
+    ]
+  },
+  "android_domain_state_before_wallet": {
+    "state": 1024,
+    "certificate_matches": true,
+    "returncode": 0
+  },
+  "wallet_prompt": {
+    "fields": {
+      "label_title": "authorize_dapp",
+      "text_name": "expected",
+      "text_uri": "expected_with_slash",
+      "text_cluster": "devnet",
+      "btn_authorize": "authorize",
+      "text_verification_state": "verification successful",
+      "text_verification_scope": "native_uid_match"
+    },
+    "status": "verification successful",
+    "scope": "native_uid_match",
+    "native_uid_matches": true,
+    "uri_normalized_match": true,
+    "observed_after_seconds": 19.235
+  },
+  "logcat_exit_code": 0,
+  "trust_log_events": [
+    {
+      "timestamp": "1796738144.926",
+      "tag": "ClientTrustUseCase",
+      "categories": [
+        "native_app_scenario"
+      ],
+      "expected_package_mentioned": false,
+      "expected_host_mentioned": false
+    },
+    {
+      "timestamp": "1796738149.478",
+      "tag": "ClientTrustUseCase",
+      "categories": [
+        "app_scoped_success"
+      ],
+      "expected_package_mentioned": true,
+      "expected_host_mentioned": false
+    }
+  ],
+  "trust_categories": [
+    "app_scoped_success",
+    "native_app_scenario"
+  ],
+  "diagnostic_terminal_status_observed": true,
+  "signature_verification": {
+    "fixed_nonfinancial_message": true,
+    "signature_valid": true,
+    "signature_bytes": 64
+  },
+  "public_signature_sha256": "4f98d364a6ee78458b03b7ae41df24f7242fc292b5c63ed9c522d13887250c61",
+  "wallet_runtime_verified": true,
+  "wallet_tunnel_connections": 2,
+  "guest_proxy_restored": true,
+  "camera_scope": "Prior exact APK camera test on Google APIs image; not repeated in this session",
+  "prior_camera_evidence_sha256": "5c9654e6fbf5cf5e822382078a7c7256119b9c9c3df22adeb4d7274cdd84262d",
+  "api_scope": "One canonical USDC public mint, previously authorized private backend, no wallet data",
+  "api_public_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "in_app_backend_rpc_verified": true,
+  "finalized_rpc_slot": 479016932,
+  "in_app_price_status": "available",
+  "in_app_backend_price_verified": true,
+  "quote_timestamp": "2026-12-08T13:57:22.000Z",
+  "private_api_relay": {
+    "forwarded_once": true,
+    "backend_response_received": true,
+    "relay_stopped": true
+  },
+  "private_api_relay_stopped": true,
+  "completed": true,
+  "cleanup_before_emulator_stop_not_confirmed": false,
+  "emulator_stopped": true,
+  "tunnel_counts": {
+    "allowed_attempts": 3,
+    "connected": 3,
+    "rejected": 104
+  },
+  "tunnel_stopped": true,
+  "finished_utc": "2026-12-08T13:57:53.628109+00:00"
+}
