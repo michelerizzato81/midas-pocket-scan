@@ -1,0 +1,58 @@
+{
+  "duration_seconds" : 76,
+  "fps" : 24,
+  "frames" : 1824,
+  "height" : 1080,
+  "scenes" : [
+    {
+      "capture" : "editorial title card",
+      "duration_seconds" : 7,
+      "section" : "INTRO",
+      "start_seconds" : 0
+    },
+    {
+      "capture" : "01-wallet-identity.png",
+      "duration_seconds" : 10,
+      "section" : "01 \/ IDENTITY",
+      "start_seconds" : 7
+    },
+    {
+      "capture" : "02-connected-test-account.png",
+      "duration_seconds" : 9,
+      "section" : "02 \/ CONNECTION",
+      "start_seconds" : 17
+    },
+    {
+      "capture" : "03-single-message.png",
+      "duration_seconds" : 8,
+      "section" : "03 \/ SIGNING",
+      "start_seconds" : 26
+    },
+    {
+      "capture" : "04-returned-signature.png",
+      "duration_seconds" : 10,
+      "section" : "04 \/ CRYPTOGRAPHY",
+      "start_seconds" : 34
+    },
+    {
+      "capture" : "05-public-mint.png",
+      "duration_seconds" : 12,
+      "section" : "05 \/ PUBLIC DATA",
+      "start_seconds" : 44
+    },
+    {
+      "capture" : "06-prior-qr.png",
+      "duration_seconds" : 9,
+      "section" : "06 \/ PRIOR QR TEST",
+      "start_seconds" : 56
+    },
+    {
+      "capture" : "editorial title card",
+      "duration_seconds" : 11,
+      "section" : "REVIEW \/ LIMITS",
+      "start_seconds" : 65
+    }
+  ],
+  "scope" : "Edited still-image evidence montage, English captions, silent; not a continuous screen recording",
+  "width" : 1920
+}

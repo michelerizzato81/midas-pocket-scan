@@ -1,0 +1,60 @@
+{
+  "scope": "Exact copies of reviewed screenshots, evidence and supplemental APK; not submitted release",
+  "source_files": [
+    {
+      "path": "captures/01-wallet-identity.png",
+      "sha256": "2d2f91dd4cac8fbc764991145a56f90a86650b720990827cf5b21e5629920812",
+      "bytes": 84264
+    },
+    {
+      "path": "captures/02-connected-test-account.png",
+      "sha256": "51c4b098d46d1e64201fb8d7512bed7acff813b42c3b6bad43114aed3a9a25f3",
+      "bytes": 96507
+    },
+    {
+      "path": "captures/03-single-message.png",
+      "sha256": "8ecf8ffad844ac74dffd95baf36c863566fa40d57a92cff51241ee142195facb",
+      "bytes": 60225
+    },
+    {
+      "path": "captures/04-returned-signature.png",
+      "sha256": "1f56211dff80944dc71bcb463bb54b777d0479aeff782250d46ae21196a74ddb",
+      "bytes": 180496
+    },
+    {
+      "path": "captures/05-public-mint.png",
+      "sha256": "28e61e2d6c5dd5952b95ed6f1895afe7b4568d8b95ab3040bb06c285eb9c3206",
+      "bytes": 139965
+    },
+    {
+      "path": "captures/06-prior-qr.png",
+      "sha256": "9ee7ac3fd1b67773ca4dcee373fd329e16a3eb9d2d2dd9aed6ff12a512297fc4",
+      "bytes": 104282
+    },
+    {
+      "path": "evidence/VERIFIED_WALLET_AND_PUBLIC_BACKEND.json",
+      "sha256": "7625c9f1014ad86015414655962211175287285557f3e1ff1a8119b4b3cfd8c0",
+      "bytes": 6427
+    },
+    {
+      "path": "evidence/PUBLIC_TEST_SIGNATURE.json",
+      "sha256": "4f98d364a6ee78458b03b7ae41df24f7242fc292b5c63ed9c522d13887250c61",
+      "bytes": 410
+    },
+    {
+      "path": "evidence/PRIOR_CAMERA_EVIDENCE.json",
+      "sha256": "5c9654e6fbf5cf5e822382078a7c7256119b9c9c3df22adeb4d7274cdd84262d",
+      "bytes": 2065
+    },
+    {
+      "path": "verify-message.mjs",
+      "sha256": "fe4873d1e12db61f3d4aabb760585f12c77b9855805b52b8e1d693d91261b2c2",
+      "bytes": 3215
+    },
+    {
+      "path": "Pocket-Scan-identity-review-012.apk",
+      "sha256": "9652e3f8f525394208b52ba1ca7e84ba9eb8a30726b73706e3338a66ee3b2260",
+      "bytes": 163780304
+    }
+  ]
+}

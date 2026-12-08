@@ -1,0 +1,64 @@
+{
+  "mode": "isolated_verified_identity_camera_wallet_runtime",
+  "started_utc": "2026-12-08T07:08:27.818763+00:00",
+  "checks": {
+    "both_apks_verified": true,
+    "public_asset_links_exact_match": true,
+    "android_booted": "15",
+    "guest_network_state_verified": true,
+    "guest_offline_before_wallet": true,
+    "dedicated_emulator_verified": true,
+    "installed_version_012_verified": true,
+    "installed_application_uid_observed": true,
+    "fresh_disposable_wallet_state": true,
+    "system_ui_anr_wait_selected": true,
+    "lab_app_launched": true,
+    "camera_permission_ui_granted": true,
+    "synthetic_qr_scan_same_apk": true,
+    "isolated_guest_wifi_enabled_for_identity": true,
+    "android_app_links_verified": true,
+    "emergency_teardown_offline_and_disposable_state_cleared": true
+  },
+  "live_api_verified": false,
+  "submission_ready": false,
+  "real_wallet_used": false,
+  "transaction_requested": false,
+  "wallet_identity_verified": false,
+  "android_app_links_verified": true,
+  "apk_sha256": "9652e3f8f525394208b52ba1ca7e84ba9eb8a30726b73706e3338a66ee3b2260",
+  "fakewallet_sha256": "550055426683c88aac246bef442bc8a37fe4986dca0b1ef475337dd7be6746e9",
+  "offline_guard_attempts": [
+    {
+      "attempt": 1,
+      "disable_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "data_command_status": "none",
+      "airplane": true,
+      "wifi_disabled": true,
+      "mobile_data_disabled": true
+    },
+    {
+      "attempt": 1,
+      "disable_returncodes": [
+        0,
+        0,
+        0
+      ],
+      "data_command_status": "none",
+      "airplane": true,
+      "wifi_disabled": true,
+      "mobile_data_disabled": true
+    }
+  ],
+  "camera_fixture_sha256": "ed32165870bba65fec7f666fba71f3e70d021967839147da59a7dc1872dc5ec7",
+  "camera_scope": "emulator image input; no physical camera",
+  "completed": false,
+  "wallet_runtime_verified": false,
+  "error_type": "RuntimeError",
+  "cleanup_before_emulator_stop_not_confirmed": false,
+  "emulator_stopped": true,
+  "finished_utc": "2026-12-08T07:16:35.508006+00:00"
+}

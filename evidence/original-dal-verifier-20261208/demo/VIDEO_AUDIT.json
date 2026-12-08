@@ -1,0 +1,13 @@
+{
+  "decoded_video_frames": 1824,
+  "decoder": "AVFoundation AVAssetReader BGRA",
+  "duration_seconds": 76,
+  "full_video_decode_pass": true,
+  "height": 1080,
+  "width": 1920,
+  "utc": "2026-12-08T14:05:29.042707+00:00",
+  "file": "MIDAS_Pocket_Scan_012_Review.mp4",
+  "bytes": 2997434,
+  "sha256": "bbf3c73c04d1a9004df70ea378ab8f357dd8769ab322a3bffacaa9531d30f201",
+  "scope": "Edited still-image evidence montage, English captions, silent; not a continuous screen recording"
+}
