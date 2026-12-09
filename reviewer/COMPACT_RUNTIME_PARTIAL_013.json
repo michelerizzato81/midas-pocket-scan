@@ -1,0 +1,31 @@
+{
+  "adb_diagnosis": {
+    "authorization_dialog_observed": true,
+    "boot_passed_after_matching_isolated_adb_and_emulator_home": true,
+    "host_public_fingerprint_matched": true
+  },
+  "all_passed": false,
+  "apk_sha256": "3efc558568dc759cbf70bf5de4e145c622ef4254041f3f7ee6f6c5d431e58e4a",
+  "checks": [
+    "fresh Android 15 ARM64 emulator",
+    "airplane mode and Wi-Fi off before installation",
+    "exact staging APK installed"
+  ],
+  "emulator_stopped": true,
+  "error": "Condition not reached",
+  "limitations": [
+    "New source features not runtime-tested",
+    "No QR or share-sheet test",
+    "No wallet, real device, release signer or provider test"
+  ],
+  "live_api_tested": false,
+  "mode": "isolated offline Android emulator staging UI",
+  "offline_confirmed": true,
+  "visual_observation": {
+    "automated_home_assertion_passed": false,
+    "blocking_dialog": "System UI isn't responding",
+    "native_013_home_rendered": true,
+    "screenshot_sha256": "fd8b9fabc7a21d4a20a9318a7fce8dbb62cb4afa2c54325d5dcd14a329bc0140"
+  },
+  "wallet_tested": false
+}
