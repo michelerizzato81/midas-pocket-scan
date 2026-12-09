@@ -1,0 +1,69 @@
+{
+  "all_passed": false,
+  "apk_sha256": "3efc558568dc759cbf70bf5de4e145c622ef4254041f3f7ee6f6c5d431e58e4a",
+  "attempts": [
+    {
+      "checks": [
+        "Android 15 ARM64 isolated AVD booted",
+        "airplane mode and no active default network",
+        "installed APK exact SHA-256, sole third-party app",
+        "Android activity launched",
+        "native 0.1.3 home screen",
+        "canonical public-address example",
+        "explicit session shortlist"
+      ],
+      "error": "Test driver timed out while deleting text using 44 consecutive ADB key events.",
+      "screenshots": [
+        {
+          "name": "home",
+          "sha256": "4c041d3f744b015d2e3fafae14ec1a425ccd1dd7ef25b6159e3206a289ba3a3f"
+        },
+        {
+          "name": "shortlist",
+          "sha256": "40d4e76dd2a4230e519b99973368ce0e544cfd5ba153b7cbe04950dd7acf1e94"
+        },
+        {
+          "name": "stop",
+          "sha256": "c0629410ef702a9b38c6e58f06299de654cfb4a31e344167742f37b66b27a4d2"
+        }
+      ]
+    },
+    {
+      "checks": [
+        "Android 15 ARM64 isolated AVD booted",
+        "airplane mode and no active default network",
+        "installed APK exact SHA-256, sole third-party app",
+        "Android activity launched",
+        "native 0.1.3 home screen"
+      ],
+      "error": "Selected address mismatch after URL-validation attempt; exact text before validation was not captured.",
+      "screenshots": [
+        {
+          "name": "home",
+          "sha256": "ad5d2160c5052848847050d076e5e0b33cf43fbe4529e1dfe9ca045ae6ee9a64"
+        },
+        {
+          "name": "stop",
+          "sha256": "28d547d04cd88756043ffeb487eabc6916379bcdf4b5eed48d46071be66d3e5c"
+        }
+      ]
+    }
+  ],
+  "distinct_passed_checks": [
+    "Android 15 ARM64 isolated AVD booted",
+    "airplane mode and no active default network",
+    "installed APK exact SHA-256, sole third-party app",
+    "Android activity launched",
+    "native 0.1.3 home screen",
+    "canonical public-address example",
+    "explicit session shortlist"
+  ],
+  "emulator_stopped": true,
+  "live_api_tested": false,
+  "mode": "isolated offline Android 15 ARM64 emulator, CI staging signer",
+  "qr_camera_tested": false,
+  "share_sheet_tested": false,
+  "standard_adb_restored": true,
+  "url_runtime_status": "unresolved",
+  "wallet_tested": false
+}
