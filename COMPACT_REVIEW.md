@@ -28,3 +28,7 @@ The ARM64 candidate is intended for compatible ARM64 devices/emulators only. The
 Mac mini: 89/89 Node model/contract tests (78 preexisting + 11 new), four ABI inventory tests; the version-specific identity test was updated from 0.1.2/2 to 0.1.3/3 only. EFESTO: unchanged pinned backend passed 12/12 tests under Python 3.13. The wallet source, public identity certificate statement, backend, package lock and loopback network security plugin are byte-identical to the pinned 0.1.2 source. The Mac mini's existing Android lab has emulator/runtime tools but no compile platforms, NDK or CMake. A bounded npm dependency installation attempt did not complete, so full TypeScript typecheck, native build, Android runtime tests, new certificate validation and actual size are **not verified**.
 
 No new APK, release, wallet operation, financial API call or Superteam update. Do not present this development source as a tested native binary.
+
+## Existing CI compatibility
+
+The branch-specific Expo plugin writes exactly one reactNativeArchitectures=arm64-v8a property during prebuild; the existing Android workflow can be manually dispatched on this development branch. The workflow retains its historical 0.1.2 name and artifact filename. Identify the staging artifact by the exact 0.1.3 branch and commit, not by the filename. Three additional offline tests verify the configuration and the pure property transformation; native prebuild, typecheck and runtime remain pending until CI and independent device tests complete.

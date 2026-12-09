@@ -76,7 +76,8 @@
           "barcodeScannerEnabled": true
         }
       ],
-      "./plugins/with-loopback-backend.js"
+      "./plugins/with-loopback-backend.js",
+      "./plugins/with-compact-abi.js"
     ],
     "scheme": "midas-pocket-scan-identityreview",
     "slug": "midas-pocket-scan-identityreview",
