@@ -1,0 +1,48 @@
+{
+  "actual_share_sent": false,
+  "all_passed": false,
+  "apk_sha256": "3efc558568dc759cbf70bf5de4e145c622ef4254041f3f7ee6f6c5d431e58e4a",
+  "checks": [
+    "Android 15 ARM64 isolated AVD booted",
+    "airplane mode and no active default network",
+    "installed APK exact SHA-256, sole third-party app",
+    "Android activity launched",
+    "native 0.1.3 home screen",
+    "native share sheet opened and cancelled",
+    "network isolation retained"
+  ],
+  "emulator_stopped": true,
+  "failed_steps": [
+    {
+      "error": "",
+      "step": "solscan"
+    },
+    {
+      "error": "address input focus not reached",
+      "step": "payment"
+    }
+  ],
+  "live_api_tested": false,
+  "mode": "isolated offline Android emulator staging UI resume",
+  "qr_camera_tested": false,
+  "screenshots": [
+    {
+      "name": "home",
+      "sha256": "2c47b0887e8d6647173018c4a4e56eac6ea73fd4dd701d6b43d00a043b9f4c8f"
+    },
+    {
+      "name": "native-share",
+      "sha256": "d72901c0246011a94fdafae3154be62072b7953a44cad78bcf4b79374f698ca7"
+    },
+    {
+      "name": "solscan-stop",
+      "sha256": "1c40eabeb1e43d0b46e14f24dcfadb9d3aa6ea56c18fc7e0347b99c62aa852df"
+    },
+    {
+      "name": "payment-stop",
+      "sha256": "2dde37bf4a0d0bc7c710c77d4817fa86629dab0656e23167de07d1145c608c64"
+    }
+  ],
+  "standard_adb_restored": true,
+  "wallet_tested": false
+}
