@@ -2,7 +2,21 @@
 
 A native Android Solana public-mint evidence inspector built from the official Solana Mobile Expo wallet template during the Long Tail hackathon. Scan a bare public-address QR or enter an address, validate its format, then explicitly request token evidence. No trade or financial recommendation. Never enter private keys or seed phrases.
 
-## Review in one place
+## 0.1.2 — supplemental direct identity review (9 December 2026)
+
+**New separate review APK:** [download the 0.1.2 prerelease](https://github.com/michelerizzato81/midas-pocket-scan/releases/tag/identity-review-2026-12-09) · [APK](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/identity-review-2026-12-09/Pocket-Scan-identity-review-012.apk) · [SHA-256 manifest](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/identity-review-2026-12-09/SHA256SUMS.txt).
+
+The exact signed 0.1.2 candidate passed 21/21 recorded checks on 8 December in an isolated Android 15 emulator: direct HTTPS 3/3, native Android App Links, successful native identity verification in the official unmodified Fake Wallet, one disposable Devnet connection and one fixed nonfinancial Ed25519 message (64 bytes, independently verified). No proxy/tunnel, real wallet, transaction or market API was used in that session. An earlier separate session of the same APK tested authenticated backend public-mint inspection.
+
+- [Direct runtime evidence and reviewer instructions](https://github.com/michelerizzato81/midas-pocket-scan/blob/72241630f2e8e6081e158ba8efdf5c9e60c00c5e/evidence/direct-identity-20261208/README.md)
+- [CI artifact provenance](https://github.com/michelerizzato81/midas-pocket-scan/blob/72241630f2e8e6081e158ba8efdf5c9e60c00c5e/evidence/direct-identity-20261208/APK_PROVENANCE_20261209.json)
+- [76-second supplemental evidence montage and its scope](https://github.com/michelerizzato81/midas-pocket-scan/tree/72241630f2e8e6081e158ba8efdf5c9e60c00c5e/evidence/original-dal-verifier-20261208/demo). It depicts the earlier identified wallet/backend session, not a continuous recording of the later direct test.
+
+On 9 December the public APK and checksum were downloaded without authentication; all 163,780,304 bytes matched SHA-256 `9652e3f8f525394208b52ba1ca7e84ba9eb8a30726b73706e3338a66ee3b2260`. The retained CI artifact matches GitHub's published digest; all 1,376 decompressed non-signature payload entries match the signed review APK. This is not a fresh reproducible build.
+
+The 0.1.2 prerelease is **distinct from the originally submitted APK** and uses a separate package and signer. The original build, demo, source and limitations remain available below. No physical Seeker, real-wallet or production-readiness claim.
+
+## Original submitted build — review in one place
 
 - [Installable APK](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/device-review-2026-12-07/Pocket-Scan-device-review.apk) and [release SHA-256 manifest](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/device-review-2026-12-07/SHA256SUMS.txt).
 - [67-second public wallet-flow demonstration](https://x.com/michelerizzato_/status/2130000445972095382).
