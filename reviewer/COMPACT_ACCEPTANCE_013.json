@@ -1,0 +1,118 @@
+{
+  "baseline": {
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "compressed_native_bytes": {
+      "arm64-v8a": 40129456,
+      "armeabi-v7a": 27542576,
+      "x86": 41251380,
+      "x86_64": 42801120
+    },
+    "network_security_policy": {
+      "policy_lines": [
+        "E: network-security-config",
+        "  E: base-config",
+        "    A: cleartextTrafficPermitted=(type 0x12)0x0",
+        "  E: domain-config",
+        "    A: cleartextTrafficPermitted=(type 0x12)0xffffffff",
+        "    E: domain",
+        "      A: includeSubdomains=(type 0x12)0x0",
+        "      C: \"127.0.0.1\""
+      ],
+      "policy_sha256": "821a68f91135521a7f7c5763660fe6f3dab60c47a8663f6bb2b030017e0743c6",
+      "resource_path": "res/b9.xml"
+    },
+    "package": "it.midas.pocketscan.identityreview",
+    "permissions": [
+      "name='android.permission.ACCESS_NETWORK_STATE'",
+      "name='android.permission.CAMERA'",
+      "name='android.permission.INTERNET'",
+      "name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='32'",
+      "name='android.permission.VIBRATE'",
+      "name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='32'",
+      "name='it.midas.pocketscan.identityreview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+    ],
+    "sdkVersion": 24,
+    "security_markers": {
+      "autoverify_present": true,
+      "both_identity_paths_present": true,
+      "cleartext_disabled": true,
+      "identity_host_present": true,
+      "network_security_config_present": true
+    },
+    "sha256": "9652e3f8f525394208b52ba1ca7e84ba9eb8a30726b73706e3338a66ee3b2260",
+    "signer_sha256": "0db79f41466677902b5f366f18721d6e9729dc62b4be96ff3f6108a337b8accb",
+    "size_bytes": 163780304,
+    "targetSdkVersion": 36,
+    "verified_signature": true,
+    "version_code": "2",
+    "version_name": "0.1.2"
+  },
+  "candidate": {
+    "abis": [
+      "arm64-v8a"
+    ],
+    "compressed_native_bytes": {
+      "arm64-v8a": 40129456
+    },
+    "network_security_policy": {
+      "policy_lines": [
+        "E: network-security-config",
+        "  E: base-config",
+        "    A: cleartextTrafficPermitted=(type 0x12)0x0",
+        "  E: domain-config",
+        "    A: cleartextTrafficPermitted=(type 0x12)0xffffffff",
+        "    E: domain",
+        "      A: includeSubdomains=(type 0x12)0x0",
+        "      C: \"127.0.0.1\""
+      ],
+      "policy_sha256": "821a68f91135521a7f7c5763660fe6f3dab60c47a8663f6bb2b030017e0743c6",
+      "resource_path": "res/b9.xml"
+    },
+    "package": "it.midas.pocketscan.identityreview",
+    "permissions": [
+      "name='android.permission.ACCESS_NETWORK_STATE'",
+      "name='android.permission.CAMERA'",
+      "name='android.permission.INTERNET'",
+      "name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='32'",
+      "name='android.permission.VIBRATE'",
+      "name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='32'",
+      "name='it.midas.pocketscan.identityreview.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+    ],
+    "sdkVersion": 24,
+    "security_markers": {
+      "autoverify_present": true,
+      "both_identity_paths_present": true,
+      "cleartext_disabled": true,
+      "identity_host_present": true,
+      "network_security_config_present": true
+    },
+    "sha256": "3efc558568dc759cbf70bf5de4e145c622ef4254041f3f7ee6f6c5d431e58e4a",
+    "signer_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "size_bytes": 51259401,
+    "targetSdkVersion": 36,
+    "verified_signature": true,
+    "version_code": "3",
+    "version_name": "0.1.3"
+  },
+  "checks": {
+    "arm64_only": true,
+    "baseline_exact": true,
+    "identity_security_markers_retained": true,
+    "network_security_policy_unchanged": true,
+    "not_dedicated_review_signer": true,
+    "package_unchanged": true,
+    "permissions_unchanged": true,
+    "sdk_versions_unchanged": true,
+    "smaller_than_universal": true,
+    "staging_signature_verified": true,
+    "version_013": true
+  },
+  "package_gate_passed": true,
+  "reduction_percent": 68.702,
+  "scope": "Package-level audit only; no native runtime, wallet identity or payment claims."
+}
