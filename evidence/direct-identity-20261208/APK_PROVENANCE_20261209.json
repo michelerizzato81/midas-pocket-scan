@@ -1,0 +1,18 @@
+{
+  "workflow_run": "https://github.com/michelerizzato81/midas-pocket-scan/actions/runs/47919977009",
+  "artifact_id": 16107506223,
+  "ci_head_sha": "a0f6a2d9b046c32de2037951755fbdf14efdb560",
+  "workflow_conclusion": "success",
+  "ci_artifact_zip_sha256": "f57bf35be082ecf19af87c46ac512c3ffa035633a69d9f8bd5d34e76f5255921",
+  "retained_archive_matches_github_digest": true,
+  "review_documentation_base": "c3ab27180284b5e241a0e2f34a7210f04c87bcf6",
+  "comparison": "The ten commits after the CI build added diagnostics, evidence and demo assets only; no application source changed.",
+  "scope": "Comparison of the locally retained CI APK and the separately signed 0.1.2 review APK, performed on 9 December 2026. All decompressed ZIP entries except JAR signature files and manifest; APK signing block is outside ZIP entries.",
+  "ci_apk_sha256": "55bf85ae03651ba5a4ddcbd2a9b61fa0f0540d72a48c2c4f9cb39d34f52cdfb6",
+  "signed_apk_sha256": "9652e3f8f525394208b52ba1ca7e84ba9eb8a30726b73706e3338a66ee3b2260",
+  "non_signature_entries_per_apk": 1376,
+  "ci_payload_manifest_sha256": "0de625667d7665a1cdb7cd9e83161db505866d1eab433b2782c6c33fa4160b1f",
+  "signed_payload_manifest_sha256": "0de625667d7665a1cdb7cd9e83161db505866d1eab433b2782c6c33fa4160b1f",
+  "payload_entries_match": true,
+  "limits": "The retained official CI artifact digest matches GitHub metadata and its non-signature payload matches the signed review APK. This is not a fresh reproducible build."
+}

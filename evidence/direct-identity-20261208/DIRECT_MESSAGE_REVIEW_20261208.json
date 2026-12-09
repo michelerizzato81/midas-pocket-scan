@@ -1,0 +1,100 @@
+{
+  "started_utc": "2026-12-08T18:29:03.061638+00:00",
+  "scope": "Authorized isolated Android 15 lab: exact 0.1.2 APK, fresh official Fake Wallet, Devnet, one fixed nonfinancial message, direct HTTPS and no tunnel; no real wallets, transactions, purchases, provider calls, or publication.",
+  "checks": {
+    "pinned_apks_and_reviewed_helpers": true,
+    "temporary_copy_backing_images_local": true,
+    "isolated_android_35_no_personal_accounts_no_tunnel": true,
+    "exact_installed_apks": true,
+    "fresh_disposable_apps_offline": true,
+    "lab_app_launched_offline": true,
+    "network_validated": true,
+    "direct_https_stable_3_of_3": true,
+    "native_direct_app_links_verified": true,
+    "test_connection_requested": true,
+    "official_wallet_native_identity_verified": true,
+    "one_verified_disposable_connection_approved": true,
+    "disposable_wallet_connected": true,
+    "exact_nonfinancial_message_displayed": true,
+    "one_test_message_requested": true,
+    "exactly_one_test_message_approved": true,
+    "independent_ed25519_verified": true,
+    "guest_offline_cleanup": true,
+    "emulator_stopped": true,
+    "dedicated_adb_stopped": true,
+    "disposable_clone_removed": true
+  },
+  "https_trials": [
+    {
+      "status": 200,
+      "mime_exact": true,
+      "statement_sha256_matches": true,
+      "bytes": 354,
+      "elapsed_ms": 1630
+    },
+    {
+      "status": 200,
+      "mime_exact": true,
+      "statement_sha256_matches": true,
+      "bytes": 354,
+      "elapsed_ms": 2530
+    },
+    {
+      "status": 200,
+      "mime_exact": true,
+      "statement_sha256_matches": true,
+      "bytes": 354,
+      "elapsed_ms": 1918
+    }
+  ],
+  "app_links": [
+    {
+      "state": "verified",
+      "certificate_matches": true
+    }
+  ],
+  "launches": [
+    {
+      "attempt": 1,
+      "start_returncode": 0,
+      "status_ok": true,
+      "home_seconds": 14.82
+    }
+  ],
+  "connection_approvals": 1,
+  "message_approvals": 1,
+  "transaction_requested": false,
+  "signature_verified": true,
+  "boot_seconds": 78.02,
+  "cellular_phase": {
+    "default_network": "none",
+    "wifi_agent": false,
+    "cellular_agent": false,
+    "validated_agent": false,
+    "dns_alias_observed": false
+  },
+  "network": {
+    "default_network": "101",
+    "wifi_agent": true,
+    "cellular_agent": true,
+    "validated_agent": true,
+    "dns_alias_observed": true
+  },
+  "domain_before": {
+    "state": "none",
+    "certificate_matches": true
+  },
+  "wallet_identity_seconds": 24.41,
+  "signature_verification": {
+    "fixed_nonfinancial_message": true,
+    "signature_valid": true,
+    "signature_bytes": 64
+  },
+  "public_signature_sha256": "98cc08283a40723214a5add3001a5cf8bab58ba018f713b44913c1770c62d9e6",
+  "emulator_log_counts": {
+    "lines": 105,
+    "errors": 0,
+    "warnings": 2
+  },
+  "finished_utc": "2026-12-08T18:34:43.065377+00:00"
+}
