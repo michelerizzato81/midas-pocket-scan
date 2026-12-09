@@ -1,0 +1,67 @@
+{
+  "browser": "isolated Chrome headless",
+  "apk_bytes": 163780304,
+  "apk_sha256": "9652e3f8f525394208b52ba1ca7e84ba9eb8a30726b73706e3338a66ee3b2260",
+  "results": [
+    {
+      "label": "desktop",
+      "viewport": [
+        1280,
+        1000
+      ],
+      "no_horizontal_overflow": true,
+      "tests": [
+        {
+          "name": "wrong_size",
+          "expected_state": "fail",
+          "observed_state": "fail",
+          "passed": true
+        },
+        {
+          "name": "exact_review_apk",
+          "expected_state": "pass",
+          "observed_state": "pass",
+          "passed": true
+        },
+        {
+          "name": "same_size_wrong_hash",
+          "expected_state": "fail",
+          "observed_state": "fail",
+          "passed": true
+        }
+      ],
+      "selection_reset_passed": true
+    },
+    {
+      "label": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "no_horizontal_overflow": true,
+      "tests": [
+        {
+          "name": "wrong_size",
+          "expected_state": "fail",
+          "observed_state": "fail",
+          "passed": true
+        },
+        {
+          "name": "exact_review_apk",
+          "expected_state": "pass",
+          "observed_state": "pass",
+          "passed": true
+        },
+        {
+          "name": "same_size_wrong_hash",
+          "expected_state": "fail",
+          "observed_state": "fail",
+          "passed": true
+        }
+      ],
+      "selection_reset_passed": true
+    }
+  ],
+  "external_http_requests": 0,
+  "scope": "Local integrity only, no Android install, wallet or runtime test"
+}

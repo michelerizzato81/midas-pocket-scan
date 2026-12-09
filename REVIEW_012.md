@@ -8,6 +8,9 @@
 
 ## 1. Verify and install
 
+**[Browser APK integrity check — no Python installation required](https://michelerizzato81.github.io/midas-reviewer/pocket-apk-preflight.html).** Download the pinned file and select it locally; size and SHA-256 are checked in the browser, without upload or network access. The exact APK, wrong-size and equal-size wrong-hash files passed their expected browser outcomes at desktop and mobile-emulated widths. The explicit clear-selection control also passed. See [APK_BROWSER_AUDIT.json](APK_BROWSER_AUDIT.json). On memory-constrained devices, use the Python helper below. This check does not replace Android signer, identity or runtime verification.
+
+
 Use a fresh isolated Android 15 (API 35) emulator, preferably a Google Play image as in the direct wallet test. No personal accounts, wallets or funds. Install the official disposable Fake Wallet from the [upstream Mobile Wallet Adapter releases](https://github.com/solana-mobile/mobile-wallet-adapter/releases) using its documented procedure. The reviewed lab used a pinned upstream Fake Wallet; the exact previously recorded asset is fakewallet-v1-release.apk (SHA-256 550055426683c88aac246bef442bc8a37fe4986dca0b1ef475337dd7be6746e9). A different version or physical device is not covered by the recorded runtime evidence.
 
 From a terminal, clone the main documentation repository:

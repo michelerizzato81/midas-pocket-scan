@@ -4,6 +4,8 @@ A native Android Solana public-mint evidence inspector built from the official S
 
 ## 0.1.2 — supplemental direct identity review (9 December 2026)
 
+**[Verify the pinned APK in your browser](https://michelerizzato81.github.io/midas-reviewer/pocket-apk-preflight.html)** — local size/SHA-256 check; no file upload, backend or wallet. Desktop and mobile-emulated browser audit: [report](APK_BROWSER_AUDIT.json). Android signature and runtime checks remain separate.
+
 **[Start here: current 0.1.2 reviewer quick start](REVIEW_012.md).** Use this guide for the updated contest APK. It separates the direct wallet test (no CoinGecko key or backend required) from the optional authorized mint-inspection path. The earlier REVIEW_GUIDE.md and 7 December APK are historical evidence.
 
 **New separate review APK:** [download the 0.1.2 prerelease](https://github.com/michelerizzato81/midas-pocket-scan/releases/tag/identity-review-2026-12-09) · [APK](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/identity-review-2026-12-09/Pocket-Scan-identity-review-012.apk) · [SHA-256 manifest](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/identity-review-2026-12-09/SHA256SUMS.txt).
