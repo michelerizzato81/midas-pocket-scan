@@ -1,0 +1,14 @@
+{
+  "abi_count": 4,
+  "abi_library_compressed_bytes": {
+    "arm64-v8a": 40129456,
+    "armeabi-v7a": 27542576,
+    "x86": 41251380,
+    "x86_64": 42801120
+  },
+  "arm64_only": false,
+  "arm64_payload_size_estimate_bytes": 52185228,
+  "scope": "ZIP compressed-byte inventory only; estimate retains original ZIP overhead. Not a new build, signature verification or runtime result.",
+  "sha256": "9652e3f8f525394208b52ba1ca7e84ba9eb8a30726b73706e3338a66ee3b2260",
+  "size_bytes": 163780304
+}

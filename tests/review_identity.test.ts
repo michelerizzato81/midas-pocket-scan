@@ -7,8 +7,8 @@ test('identity review uses a separate package',()=>{
  assert.equal(REVIEW_PACKAGE,'it.midas.pocketscan.identityreview');
  const config=read('app.json').expo;
  assert.equal(config.android.package,REVIEW_PACKAGE);
- assert.equal(config.version,'0.1.2');
- assert.equal(config.android.versionCode,2);
+ assert.equal(config.version,'0.1.3');
+ assert.equal(config.android.versionCode,3);
 });
 test('domain, URI and app-link path are exact',()=>{
  const u=new URL(REVIEW_IDENTITY_URI);

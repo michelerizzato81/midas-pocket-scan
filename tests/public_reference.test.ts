@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {parsePublicReference,addShortlist,sharePublicAddress,MAX_SHORTLIST} from '../src/features/pocket-scan/public_reference.ts';
+import {parseAddress,requestPlan,DEMO_MINT,CLASSIC_TOKEN_PROGRAM} from '../src/features/pocket-scan/model.ts';
+const mint=DEMO_MINT;
+test('bare unchanged',()=>assert.deepEqual(parsePublicReference(' '+mint+' '),{address:mint,source:'bare'}));
+test('exact Solscan token link',()=>assert.deepEqual(parsePublicReference('https://solscan.io/token/'+mint+'/'),{address:mint,source:'solscan'}));
+test('exact explorer public account link',()=>assert.deepEqual(parsePublicReference('https://explorer.solana.com/address/'+mint),{address:mint,source:'solana_explorer'}));
+test('never accepts payment or wallet intents',()=>{for(const s of ['solana:'+mint,'solana:'+mint+'?amount=1','https://solscan.io/token/'+mint+'?amount=1','https://explorer.solana.com/address/'+mint+'?cluster=devnet','https://solscan.io/token/'+mint+'#send','https://solscan.io/account/'+mint])assert.equal(parsePublicReference(s),null)});
+test('reject spoofed origins and redirects',()=>{for(const s of ['http://solscan.io/token/'+mint,'https://solscan.io.evil.test/token/'+mint,'https://solscan.io@evil.test/token/'+mint,'https://evil.test@solscan.io/token/'+mint,'https://solscan.io:443/token/'+mint,'https://solscan.io/token/%31'+mint.slice(1),'https://solscan.io/token/../token/'+mint,'https://SOLSCAN.IO/token/'+mint,'https://solscan.io\\token\\'+mint])assert.equal(parsePublicReference(s),null)});
+test('invalid input and overlong values',()=>{for(const s of [null,{},[],123,'https://solscan.io/token/'+'z'.repeat(44),'https://solscan.io/token/'+'1'.repeat(31),'a'.repeat(129)])assert.equal(parsePublicReference(s),null)});
+test('unchanged lower-level parser and request scope',()=>{const url='https://solscan.io/token/'+mint;assert.equal(parseAddress(url),null);assert.throws(()=>requestPlan(url));assert.equal(requestPlan(parsePublicReference(url)!.address).rpc.body.params[0],mint);assert.equal(requestPlan(mint).executionEnabled,false)});
+test('shortlist moves existing address to front',()=>assert.deepEqual(addShortlist([mint,CLASSIC_TOKEN_PROGRAM],CLASSIC_TOKEN_PROGRAM),[CLASSIC_TOKEN_PROGRAM,mint]));
+test('shortlist rejects invalid values, no mutation',()=>{const prior=[mint];assert.deepEqual(addShortlist(prior,'https://solscan.io/token/'+mint),prior);assert.deepEqual(prior,[mint]);assert.deepEqual(addShortlist([mint,mint,'bad'],null),[mint])});
+test('shortlist bounded by eight public addresses',()=>{let x:string[]=[];for(const c of '23456789ABCDEFG')x=addShortlist(x,'1'.repeat(31)+c);assert.equal(x.length,MAX_SHORTLIST);assert.equal(x[0],'1'.repeat(31)+'G');assert.equal(new Set(x).size,x.length)});
+test('share only selected public address, not credentials or quote',()=>{const s=sharePublicAddress(mint)!;assert.ok(s.includes(mint));assert.ok(s.includes('not verified as a mint'));assert.ok(s.includes('https://explorer.solana.com/address/'));assert.equal(sharePublicAddress('solana:'+mint),null);assert.equal(sharePublicAddress('https://solscan.io/token/'+mint),null)});

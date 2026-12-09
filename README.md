@@ -1,3 +1,5 @@
+> **0.1.3 source-only compact development branch.** See [COMPACT_REVIEW.md](COMPACT_REVIEW.md) for the measured baseline inventory, new input/share/shortlist features, test results and outstanding build/runtime gates. The 0.1.2 APK remains the current verified reviewer release; the inherited evidence below does not establish 0.1.3 runtime or identity.
+
 # MIDAS Pocket Scan — verified review prerelease
 
 A native Android Solana public-mint evidence inspector built from the official Solana Mobile Expo wallet template during the Long Tail hackathon. Scan a bare public-address QR or enter an address, validate its format, then explicitly request token evidence. No trade or financial recommendation. Never enter private keys or seed phrases.
