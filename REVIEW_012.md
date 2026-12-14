@@ -2,6 +2,8 @@
 
 **Use the 0.1.2 review APK linked in the updated submission.** The 7 December APK, video and REVIEW_GUIDE.md describe the original build and are retained as historical evidence. They are not the installation instructions for 0.1.2.
 
+**Market data credit:** [Data provided by CoinGecko](https://www.coingecko.com/en/api). The pinned 0.1.2 APK displays a textual CoinGecko credit alongside the indicative quote. This linked credit is provided here for reviewer convenience; the APK and its recorded runtime evidence are unchanged.
+
 - [Download current APK](https://github.com/michelerizzato81/midas-pocket-scan/releases/download/identity-review-2026-12-09/Pocket-Scan-identity-review-012.apk) · [release and checksum](https://github.com/michelerizzato81/midas-pocket-scan/releases/tag/identity-review-2026-12-09)
 - [93-second demonstration](https://x.com/michelerizzato_/status/2130574843397497311)
 - [Exact review source tag](https://github.com/michelerizzato81/midas-pocket-scan/tree/identity-review-2026-12-09) · [direct runtime report](https://github.com/michelerizzato81/midas-pocket-scan/blob/72241630f2e8e6081e158ba8efdf5c9e60c00c5e/evidence/direct-identity-20261208/DIRECT_MESSAGE_REVIEW_20261208.json)
